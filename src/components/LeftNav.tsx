@@ -24,8 +24,10 @@ const WORKSPACE_TYPE_ICONS: Record<string, { svg: string; alt: string }> = {
 };
 
 const WORKSPACE_COLORS = [
-  '#9333ea', '#2563eb', '#e11d48', '#0891b2', '#059669',
-  '#d97706', '#7c3aed', '#dc2626', '#0d9488', '#c026d3',
+  'rgb(var(--oui-primary))', 'rgb(var(--oui-primary))', 'rgb(var(--oui-primary))',
+  'rgb(var(--oui-primary))', 'rgb(var(--oui-primary))', 'rgb(var(--oui-primary))',
+  'rgb(var(--oui-primary))', 'rgb(var(--oui-primary))', 'rgb(var(--oui-primary))',
+  'rgb(var(--oui-primary))',
 ];
 
 function hashName(name: string): number {
@@ -176,20 +178,35 @@ function ExpandedNav({
         data-mode="expanded"
         className={`flex h-full w-full flex-col items-center justify-between overflow-hidden bg-white/50 pt-6 ${className}`}
       >
-        <div className="flex w-full flex-1 min-h-0 flex-col items-center gap-4 px-4">
+        <div className="flex w-full flex-1 min-h-0 flex-col items-center gap-3 px-4">
           <div className="flex size-12 items-center justify-center shrink-0">
-            <img src="./image/workspace.svg" alt="Workspaces" className="size-4" />
+            <div
+              className="size-6"
+              style={{
+                backgroundColor: 'rgb(var(--oui-primary))',
+                WebkitMaskImage: 'url(./image/workspace.svg)',
+                WebkitMaskSize: 'contain',
+                WebkitMaskRepeat: 'no-repeat',
+                WebkitMaskPosition: 'center',
+                maskImage: 'url(./image/workspace.svg)',
+                maskSize: 'contain',
+                maskRepeat: 'no-repeat',
+                maskPosition: 'center',
+              }}
+              role="img"
+              aria-label="Workspaces"
+            />
           </div>
 
         {/* Search bar */}
-        <div className="flex h-8 w-full items-center gap-2 rounded-lg bg-white px-3 shrink-0">
-          <Search className="size-4 shrink-0 text-slate-400" />
+        <div className="flex h-8 w-full items-center gap-2 rounded-lg border border-oui-light-shade/40 bg-white/70 px-3 shrink-0 dark:bg-white/10 focus-within:bg-white focus-within:dark:bg-white/20">
+          <Search className="size-4 shrink-0 text-oui-dark-shade" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search workspaces"
-            className="w-full bg-transparent text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none"
+            className="w-full bg-transparent text-xs text-oui-full-shade placeholder:text-oui-medium-shade focus:outline-none"
           />
         </div>
 
@@ -198,7 +215,7 @@ function ExpandedNav({
           <button
             onClick={() => setFilter('public')}
             className={`flex flex-1 items-center justify-center h-full text-xs font-medium transition-colors ${
-              filter === 'public' ? 'bg-white text-blue-600' : 'bg-slate-50 text-oui-dark-shade hover:bg-white'
+              filter === 'public' ? 'bg-oui-primary text-white' : 'bg-oui-lightest-shade text-oui-dark-shade hover:bg-oui-light-shade'
             }`}
           >
             Public
@@ -206,7 +223,7 @@ function ExpandedNav({
           <button
             onClick={() => setFilter('my')}
             className={`flex flex-1 items-center justify-center h-full text-xs font-medium transition-colors ${
-              filter === 'my' ? 'bg-white text-blue-600' : 'bg-slate-50 text-oui-dark-shade hover:bg-white'
+              filter === 'my' ? 'bg-oui-primary text-white' : 'bg-oui-lightest-shade text-oui-dark-shade hover:bg-oui-light-shade'
             }`}
           >
             My
@@ -215,7 +232,7 @@ function ExpandedNav({
 
         {/* Workspace list */}
         <div className="w-full flex-1 min-h-0 overflow-y-auto scrollbar-none">
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-0.5">
             {filteredWorkspaces.map((ws) => {
               const wsType = getWorkspaceType(ws);
               return (
@@ -223,7 +240,7 @@ function ExpandedNav({
                   key={ws.id}
                   data-testid={`workspace-item-${ws.id}`}
                   onClick={() => onWorkspaceClick(ws.id)}
-                  className="flex w-full items-start gap-3 rounded-lg bg-white p-3 text-left transition-colors hover:bg-slate-50"
+                  className="flex w-full items-start gap-3 rounded-lg px-3 py-2 text-left transition-colors hover:bg-white/30"
                 >
                   <div
                     className="size-6 shrink-0"
@@ -242,8 +259,8 @@ function ExpandedNav({
                     aria-label={wsType.alt}
                   />
                   <div className="min-w-0 flex-1">
-                    <div className="text-sm font-normal text-black">{ws.name}</div>
-                    <div className="text-xs text-slate-500">
+                    <div className="text-sm font-normal text-oui-full-shade">{ws.name}</div>
+                    <div className="text-xs text-oui-dark-shade">
                       {ws.dataSources[0]?.name ?? 'Workspace'}
                     </div>
                   </div>
@@ -327,7 +344,22 @@ function CollapsedNav({
           className="flex size-6 items-center justify-center"
           aria-label="Workspaces"
         >
-          <img src="./image/workspace.svg" alt="Workspaces" className="size-4" />
+          <div
+            className="size-5"
+            style={{
+              backgroundColor: 'rgb(var(--oui-primary))',
+              WebkitMaskImage: 'url(./image/workspace.svg)',
+              WebkitMaskSize: 'contain',
+              WebkitMaskRepeat: 'no-repeat',
+              WebkitMaskPosition: 'center',
+              maskImage: 'url(./image/workspace.svg)',
+              maskSize: 'contain',
+              maskRepeat: 'no-repeat',
+              maskPosition: 'center',
+            }}
+            role="img"
+            aria-label="Workspaces"
+          />
         </button>
 
         {/* Workspace popover */}
@@ -341,14 +373,14 @@ function CollapsedNav({
             }}
           >
             {/* Search */}
-            <div className="flex h-8 items-center gap-2 rounded-lg bg-slate-50 px-3">
-              <Search className="size-4 shrink-0 text-slate-400" />
+            <div className="flex h-8 items-center gap-2 rounded-lg border border-oui-light-shade/40 bg-white/70 px-3 dark:bg-white/10 focus-within:bg-white focus-within:dark:bg-white/20">
+              <Search className="size-4 shrink-0 text-oui-dark-shade" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search workspaces"
-                className="w-full bg-transparent text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                className="w-full bg-transparent text-xs text-oui-full-shade placeholder:text-oui-medium-shade focus:outline-none"
               />
             </div>
 
@@ -357,7 +389,7 @@ function CollapsedNav({
               <button
                 onClick={() => setFilter('public')}
                 className={`flex flex-1 items-center justify-center h-full text-xs font-medium transition-colors ${
-                  filter === 'public' ? 'bg-white text-blue-600' : 'bg-slate-50 text-oui-dark-shade hover:bg-white'
+                  filter === 'public' ? 'bg-oui-primary text-white' : 'bg-oui-lightest-shade text-oui-dark-shade hover:bg-oui-light-shade'
                 }`}
               >
                 Public
@@ -365,7 +397,7 @@ function CollapsedNav({
               <button
                 onClick={() => setFilter('my')}
                 className={`flex flex-1 items-center justify-center h-full text-xs font-medium transition-colors ${
-                  filter === 'my' ? 'bg-white text-blue-600' : 'bg-slate-50 text-oui-dark-shade hover:bg-white'
+                  filter === 'my' ? 'bg-oui-primary text-white' : 'bg-oui-lightest-shade text-oui-dark-shade hover:bg-oui-light-shade'
                 }`}
               >
                 My
@@ -373,14 +405,14 @@ function CollapsedNav({
             </div>
 
             {/* Workspace list */}
-            <div className="max-h-[320px] overflow-y-auto scrollbar-none flex flex-col gap-1">
+            <div className="max-h-[320px] overflow-y-auto scrollbar-none flex flex-col gap-0.5">
               {filteredWorkspaces.map((ws) => {
                 const wsType = getWorkspaceType(ws);
                 return (
                   <button
                     key={ws.id}
                     onClick={() => { onWorkspaceClick(ws.id); setPopoverOpen(false); }}
-                    className="flex w-full items-start gap-3 rounded-lg p-3 text-left transition-colors hover:bg-slate-50"
+                    className="flex w-full items-start gap-3 rounded-lg px-3 py-2 text-left transition-colors hover:bg-white/30"
                   >
                     <div
                       className="size-6 shrink-0"
@@ -397,8 +429,8 @@ function CollapsedNav({
                       }}
                     />
                     <div className="min-w-0 flex-1">
-                      <div className="text-sm font-normal text-black">{ws.name}</div>
-                      <div className="text-xs text-slate-500">
+                      <div className="text-sm font-normal text-oui-full-shade">{ws.name}</div>
+                      <div className="text-xs text-oui-dark-shade">
                         {ws.dataSources[0]?.name ?? 'Workspace'}
                       </div>
                     </div>
@@ -406,7 +438,7 @@ function CollapsedNav({
                 );
               })}
               {filteredWorkspaces.length === 0 && (
-                <div className="py-4 text-center text-xs text-slate-400">No workspaces found</div>
+                <div className="py-4 text-center text-xs text-oui-medium-shade">No workspaces found</div>
               )}
             </div>
           </div>,

@@ -6,23 +6,23 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-    /* OUI Light Mode */
-    --oui-empty-shade: 252 254 255;
-    --oui-lightest-shade: 227 229 232;
-    --oui-light-shade: 214 217 221;
-    --oui-medium-shade: 173 180 186;
-    --oui-dark-shade: 90 104 117;
-    --oui-darkest-shade: 42 57 71;
-    --oui-full-shade: 10 18 25;
-    --oui-primary: 21 157 141;
-    --oui-secondary: 1 125 115;
-    --oui-accent: 221 10 115;
-    --oui-warning: 245 167 0;
-    --oui-danger: 189 39 30;
-    --oui-link: 0 107 180;
-    --oui-page-bg: 240 242 244;
-    --oui-ink: 10 18 26;
-    --oui-ghost: 252 254 255;
+    /* Ocean Light */
+    --oui-empty-shade: 240 249 255;
+    --oui-lightest-shade: 224 242 254;
+    --oui-light-shade: 186 230 253;
+    --oui-medium-shade: 56 189 248;
+    --oui-dark-shade: 3 105 161;
+    --oui-darkest-shade: 12 74 110;
+    --oui-full-shade: 8 47 73;
+    --oui-primary: 2 132 199;
+    --oui-secondary: 3 105 161;
+    --oui-accent: 244 63 94;
+    --oui-warning: 245 158 11;
+    --oui-danger: 220 38 38;
+    --oui-link: 14 165 233;
+    --oui-page-bg: 236 246 254;
+    --oui-ink: 8 47 73;
+    --oui-ghost: 240 249 255;
 
     --background: oklch(1 0 0);
     --foreground: oklch(0.145 0 0);
@@ -59,40 +59,40 @@
 }
 
 .dark {
-    /* OUI Dark Mode */
-    --oui-empty-shade: 10 18 26;
-    --oui-lightest-shade: 16 27 37;
-    --oui-light-shade: 41 56 71;
-    --oui-medium-shade: 91 104 117;
-    --oui-dark-shade: 141 152 163;
-    --oui-darkest-shade: 223 227 232;
-    --oui-full-shade: 252 254 255;
-    --oui-primary: 21 157 141;
-    --oui-secondary: 125 226 209;
-    --oui-accent: 249 144 192;
-    --oui-warning: 255 206 122;
-    --oui-danger: 255 102 102;
-    --oui-link: 27 169 245;
-    --oui-page-bg: 23 36 48;
-    --oui-ink: 10 18 26;
-    --oui-ghost: 252 254 255;
+    /* Ocean Dark */
+    --oui-empty-shade: 2 6 12;
+    --oui-lightest-shade: 4 12 22;
+    --oui-light-shade: 8 24 40;
+    --oui-medium-shade: 56 142 186;
+    --oui-dark-shade: 125 196 232;
+    --oui-darkest-shade: 210 235 250;
+    --oui-full-shade: 237 247 255;
+    --oui-primary: 56 189 248;
+    --oui-secondary: 125 211 252;
+    --oui-accent: 251 113 133;
+    --oui-warning: 252 211 77;
+    --oui-danger: 252 129 129;
+    --oui-link: 96 205 255;
+    --oui-page-bg: 3 8 16;
+    --oui-ink: 237 247 255;
+    --oui-ghost: 2 6 12;
 
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.87 0.00 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.371 0 0);
-    --accent-foreground: oklch(0.985 0 0);
+    --background: oklch(0.08 0.02 230);
+    --foreground: oklch(0.96 0.01 230);
+    --card: oklch(0.10 0.02 230);
+    --card-foreground: oklch(0.96 0.01 230);
+    --popover: oklch(0.10 0.02 230);
+    --popover-foreground: oklch(0.96 0.01 230);
+    --primary: oklch(0.70 0.18 230);
+    --primary-foreground: oklch(0.98 0.005 230);
+    --secondary: oklch(0.25 0.02 230);
+    --secondary-foreground: oklch(0.93 0.01 230);
+    --muted: oklch(0.25 0.02 230);
+    --muted-foreground: oklch(0.78 0.03 230);
+    --accent: oklch(0.30 0.02 230);
+    --accent-foreground: oklch(0.96 0.01 230);
     --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
+    --border: oklch(1 0 0 / 12%);
     --input: oklch(1 0 0 / 15%);
     --ring: oklch(0.556 0 0);
     --chart-1: oklch(0.809 0.105 251.813);
@@ -186,15 +186,41 @@
 }
 
 .animate-gradient-bg {
-  background: linear-gradient(241deg, #fff 0%, #cce6ff 28%, #fff 61%, #e5e5e5 100%);
+  background: linear-gradient(241deg, #f0f9ff 0%, #bae6fd 28%, #f0f9ff 61%, #e0f2fe 100%);
+  background-size: 200% 200%;
+  animation: gradient-drift 12s ease-in-out infinite;
+}
+
+.dark .animate-gradient-bg {
+  background: linear-gradient(241deg, #020610 0%, #06243e 28%, #020610 61%, #041828 100%);
   background-size: 200% 200%;
   animation: gradient-drift 12s ease-in-out infinite;
 }
 
 .animate-gradient-bg-investigating {
-  background: linear-gradient(241deg, #fff 0%, #ffcccc 28%, #fff 61%, #e5e5e5 100%);
+  background: linear-gradient(241deg, #f0f9ff 0%, #fecdd3 28%, #f0f9ff 61%, #e0f2fe 100%);
   background-size: 200% 200%;
   animation: gradient-drift 12s ease-in-out infinite;
+}
+
+.dark .animate-gradient-bg-investigating {
+  background: linear-gradient(241deg, #020610 0%, #3e1024 28%, #020610 61%, #041828 100%);
+  background-size: 200% 200%;
+  animation: gradient-drift 12s ease-in-out infinite;
+}
+
+/* ── Frosted overlay ── */
+.frosted-overlay {
+  background-image: linear-gradient(161deg, rgba(255,255,255,0.6) 5%, rgba(204,230,255,0.6) 27%, rgba(255,255,255,0.6) 52%, rgba(229,229,229,0.6) 83%);
+}
+.frosted-overlay-investigating {
+  background-image: linear-gradient(161deg, rgba(255,255,255,0.6) 5%, rgba(222,201,255,0.6) 27%, rgba(255,255,255,0.6) 52%, rgba(229,229,229,0.6) 83%);
+}
+.dark .frosted-overlay {
+  background-image: linear-gradient(161deg, rgba(51,65,85,0.3) 5%, rgba(51,65,85,0.3) 27%, rgba(51,65,85,0.3) 52%, rgba(51,65,85,0.3) 83%);
+}
+.dark .frosted-overlay-investigating {
+  background-image: linear-gradient(161deg, rgba(51,65,85,0.3) 5%, rgba(80,50,70,0.3) 27%, rgba(51,65,85,0.3) 52%, rgba(51,65,85,0.3) 83%);
 }
 
 @layer base {
@@ -209,6 +235,74 @@
     }
 }
 
+/* ── Dark mode text overrides ── */
+.dark .text-black { color: rgb(var(--oui-full-shade)); }
+.dark .text-slate-900 { color: rgb(210 235 250); }
+.dark .text-slate-800 { color: rgb(195 225 245); }
+.dark .text-slate-700 { color: rgb(170 210 240); }
+.dark .text-slate-600 { color: rgb(150 195 230); }
+.dark .text-slate-500 { color: rgb(130 180 215); }
+.dark .text-slate-400 { color: rgb(110 165 200); }
+.dark .text-slate-300 { color: rgb(80 140 180); }
+
+/* Dark mode surface overrides */
+.dark .bg-white { background-color: rgb(4 12 22); }
+.dark .bg-white\/60 { background-color: rgb(4 12 22 / 0.6); }
+.dark .bg-white\/40 { background-color: rgb(4 12 22 / 0.4); }
+.dark .bg-white\/50 { background-color: rgb(6 18 32 / 0.75); }
+.dark .bg-white\/95 { background-color: rgb(4 12 22 / 0.95); }
+.dark .bg-slate-50 { background-color: rgb(6 16 28); }
+.dark .bg-slate-100 { background-color: rgb(5 14 26); }
+.dark .bg-slate-200 { background-color: rgb(8 24 40); }
+.dark .hover\:bg-white\/60:hover { background-color: rgb(8 20 34 / 0.6); }
+.dark .hover\:bg-slate-50:hover { background-color: rgb(10 24 40); }
+
+/* Dark mode border overrides */
+.dark .border-slate-200 { border-color: rgb(8 24 40); }
+.dark .border-slate-300 { border-color: rgb(12 32 52); }
+.dark .border-white\/60 { border-color: rgb(12 32 52 / 0.6); }
+.dark .bg-slate-300 { background-color: rgb(12 32 52); }
+
+/* Dark mode ring/shadow overrides */
+.dark .ring-black\/10 { --tw-ring-color: rgb(150 200 240 / 0.1); }
+.dark .shadow-lg { --tw-shadow-color: rgb(0 0 0 / 0.3); }
+
+/* Dark mode placeholder */
+.dark .placeholder\:text-slate-400::placeholder { color: rgb(90 150 190); }
+.dark .placeholder\:text-slate-500::placeholder { color: rgb(90 150 190); }
+
+/* ── Global input styling ── */
+input[type="text"],
+input[type="email"],
+input[type="search"],
+textarea {
+  background-color: transparent;
+  border-color: transparent;
+  color: rgb(var(--oui-full-shade));
+  transition: border-color 300ms ease-out;
+}
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="search"]:focus,
+textarea:focus {
+  background-color: transparent;
+  border-color: rgb(var(--oui-primary));
+}
+input::placeholder,
+textarea::placeholder {
+  color: rgb(var(--oui-medium-shade));
+}
+.dark input[type="text"],
+.dark input[type="email"],
+.dark input[type="search"],
+.dark textarea {
+  border-color: rgb(var(--oui-light-shade) / 0.5);
+  color: rgb(var(--oui-full-shade));
+}
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: rgb(var(--oui-medium-shade));
+}
 
 .scrollbar-none {
   -ms-overflow-style: none;
@@ -225,14 +319,8 @@
 }
 
 @keyframes fadeInRight {
-  from {
-    opacity: 0;
-    transform: translateX(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  from { opacity: 0; transform: translateX(8px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
 @keyframes svcBarPulse {

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState } from 'react';
 import { X } from 'lucide-react';
 
 interface MonitorItem {
@@ -26,23 +26,6 @@ interface AlertSkillsPanelProps {
 
 export function AlertSkillsPanel({ open, onClose }: AlertSkillsPanelProps) {
   const [monitors, setMonitors] = useState(MOCK_MONITORS);
-  const [visible, setVisible] = useState(false);
-  const [animating, setAnimating] = useState(false);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
-
-  useEffect(() => {
-    if (open) {
-      setAnimating(true);
-      // Mount first, then trigger slide-in on next frame
-      requestAnimationFrame(() => requestAnimationFrame(() => setVisible(true)));
-    } else if (visible) {
-      setVisible(false);
-      timeoutRef.current = setTimeout(() => setAnimating(false), 300);
-    }
-    return () => clearTimeout(timeoutRef.current);
-  }, [open]);
-
-  if (!open && !animating) return null;
 
   const handleToggle = (id: string) => {
     setMonitors((prev) =>
@@ -52,12 +35,12 @@ export function AlertSkillsPanel({ open, onClose }: AlertSkillsPanelProps) {
 
   return (
     <div
-      className={`flex h-full w-[320px] shrink-0 flex-col gap-6 bg-white/50 p-6 transition-all duration-300 ease-in-out ${
-        visible ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'
+      className={`flex h-full shrink-0 flex-col gap-6 bg-white/50 transition-all duration-500 ease-out overflow-hidden ${
+        open ? 'w-[320px] p-6 opacity-100' : 'w-0 p-0 opacity-0'
       }`}
     >
-      {/* Header */}
-      <div className="flex items-center gap-2">
+      <div className="min-w-[288px] flex flex-col">
+      <div className="flex items-center gap-2 pb-4 border-b border-white/10">
         <span className="flex-1 text-xs text-slate-900">
           Alert &amp; Skills for Olly
         </span>
@@ -71,7 +54,7 @@ export function AlertSkillsPanel({ open, onClose }: AlertSkillsPanelProps) {
       </div>
 
       {/* Monitor List */}
-      <div className="flex flex-1 flex-col gap-6 overflow-y-auto scrollbar-none">
+      <div className="flex flex-1 flex-col gap-6 overflow-y-auto scrollbar-none mt-6">
         {monitors.map((monitor) => (
           <div
             key={monitor.id}
@@ -93,6 +76,7 @@ export function AlertSkillsPanel({ open, onClose }: AlertSkillsPanelProps) {
             />
           </div>
         ))}
+      </div>
       </div>
     </div>
   );

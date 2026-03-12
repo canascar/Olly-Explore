@@ -1,4 +1,5 @@
 import { useOllyState } from '@/contexts/OllyStateContext';
+import { useTheme } from '@/contexts/ThemeContext';
 
 interface OllyIconProps {
   size?: 'small' | 'medium' | 'large';
@@ -12,13 +13,22 @@ const SIZE_MAP = {
   large: 48,
 } as const;
 
+const DARK_LOGO_MAP: Record<string, string> = {
+  './image/Logo.svg': './image/Logo-dark.svg',
+  './image/Logo-v2.svg': './image/Logo-v2-dark.svg',
+  './image/Logo-v3.svg': './image/Logo-v3-dark.svg',
+};
+
 export function OllyIcon({ size = 'medium', className = '', logoSrc = './image/Logo.svg' }: OllyIconProps) {
   const { state } = useOllyState();
+  const { mode } = useTheme();
+
+  const effectiveSrc = mode === 'dark' && DARK_LOGO_MAP[logoSrc] ? DARK_LOGO_MAP[logoSrc] : logoSrc;
 
   const px = SIZE_MAP[size];
   const isAnimating = state === 'thinking' || state === 'investigating';
   const colorClass = state === 'investigating' ? 'text-oui-danger' : 'text-oui-primary';
-  const isCustomLogo = logoSrc !== './image/Logo.svg';
+  const isCustomLogo = effectiveSrc !== './image/Logo.svg' && effectiveSrc !== './image/Logo-dark.svg';
 
   return (
     <div
@@ -30,24 +40,24 @@ export function OllyIcon({ size = 'medium', className = '', logoSrc = './image/L
       {/* OpenSearch logo */}
       {isCustomLogo ? (
         <img
-          src={logoSrc}
+          src={effectiveSrc}
           alt="OpenSearch"
           width={px}
           height={px}
         />
       ) : (
         <img
-          src={logoSrc}
+          src={effectiveSrc}
           alt="OpenSearch"
           width={px}
           height={px}
           className={colorClass}
           style={{
-            WebkitMaskImage: `url(${logoSrc})`,
+            WebkitMaskImage: `url(${effectiveSrc})`,
             WebkitMaskSize: 'contain',
             WebkitMaskRepeat: 'no-repeat',
             WebkitMaskPosition: 'center',
-            maskImage: `url(${logoSrc})`,
+            maskImage: `url(${effectiveSrc})`,
             maskSize: 'contain',
             maskRepeat: 'no-repeat',
             maskPosition: 'center',

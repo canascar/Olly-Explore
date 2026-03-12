@@ -1124,11 +1124,11 @@ function ViewToggleGroup({
             key={view.id}
             onClick={() => onViewChange(view.id)}
             className={`flex items-center justify-center p-2 ${
-              isActive ? 'bg-white' : 'bg-slate-50'
-            } transition-colors hover:bg-white`}
+              isActive ? 'bg-oui-primary' : 'bg-oui-lightest-shade'
+            } transition-colors hover:bg-oui-light-shade`}
             aria-label={view.id}
           >
-            <Icon className={`size-4 ${isActive ? 'text-blue-600' : 'text-oui-dark-shade'}`} />
+            <Icon className={`size-4 ${isActive ? 'text-white' : 'text-oui-dark-shade'}`} />
           </button>
         );
       })}
@@ -1147,6 +1147,7 @@ export function HomePage({ investigatingOverride = false }: { investigatingOverr
   const [textValue, setTextValue] = useState('');
   const [configOpen, setConfigOpen] = useState(false);
   const [activeView, setActiveView] = useState('feed');
+  const [insightsExpanded, setInsightsExpanded] = useState(false);
   const [inputExpanded, setInputExpanded] = useState(!fromWorkspace);
   const [navMode, setNavMode] = useState<'collapsed' | 'expanded'>('collapsed');
   const [askOllyExpanded, setAskOllyExpanded] = useState(false);
@@ -1281,8 +1282,8 @@ export function HomePage({ investigatingOverride = false }: { investigatingOverr
   };
 
   const overlayGradient = isInvestigating
-    ? 'linear-gradient(161deg, rgba(255,255,255,0.3) 5%, rgba(222,201,255,0.3) 27%, rgba(255,255,255,0.3) 52%, rgba(229,229,229,0.3) 83%)'
-    : 'linear-gradient(161deg, rgba(255,255,255,0.3) 5%, rgba(204,230,255,0.3) 27%, rgba(255,255,255,0.3) 52%, rgba(229,229,229,0.3) 83%)';
+    ? 'linear-gradient(161deg, rgba(255,255,255,0.6) 5%, rgba(222,201,255,0.6) 27%, rgba(255,255,255,0.6) 52%, rgba(229,229,229,0.6) 83%)'
+    : 'linear-gradient(161deg, rgba(255,255,255,0.6) 5%, rgba(204,230,255,0.6) 27%, rgba(255,255,255,0.6) 52%, rgba(229,229,229,0.6) 83%)';
 
   return (
     <div
@@ -1291,8 +1292,7 @@ export function HomePage({ investigatingOverride = false }: { investigatingOverr
     >
       {/* Frosted overlay */}
       <div
-        className="pointer-events-none absolute inset-0 z-0"
-        style={{ backgroundImage: overlayGradient }}
+        className={`pointer-events-none absolute inset-0 z-0 ${isInvestigating ? 'frosted-overlay-investigating' : 'frosted-overlay'}`}
       />
 
       {/* Left Navigation */}
@@ -1308,111 +1308,27 @@ export function HomePage({ investigatingOverride = false }: { investigatingOverr
 
       {/* Main Content Area */}
       <main className="relative z-10 flex flex-1 overflow-hidden">
-        <div className="flex flex-1 flex-col items-center justify-between pb-6 pt-12">
-          {/* Scrollable content */}
-          <div className="flex flex-1 flex-col items-center gap-6 w-[1000px] max-w-full px-6 overflow-y-auto">
-            {/* Olly Icon */}
-            <OllyIcon size="large" logoSrc={isInvestigating ? (insightsReady ? './image/Logo-v2.svg' : './image/Logo-v3.svg') : undefined} />
-
-            {/* Greeting row + view toggle + config */}
-            <div className="flex w-full items-center justify-between">
-              <h1
-                className="text-base font-bold text-black tracking-tight"
-                data-testid="greeting"
-              >
-                {isInvestigating
-                  ? 'Hi, I\'m Olly. Here are my insights on the disruptions I\'ve been investigating for you:'
-                  : `${getGreeting()}! I'm Olly. Here are the latest insights I've gathered for you:`}
-              </h1>
-              <div className="flex items-center gap-3 shrink-0">
-                {/* Status badge */}
-                <div
-                  className={`flex items-center gap-2 px-3 h-8 rounded-lg border ${
-                    isInvestigating
-                      ? 'border-red-400 bg-red-500/10 text-red-600'
-                      : 'border-green-400 bg-green-500/10 text-green-600'
-                  }`}
-                >
-                  <span className="relative flex h-2 w-2">
-                    <span
-                      className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 ${
-                        isInvestigating ? 'bg-red-500' : 'bg-green-500'
-                      }`}
-                    />
-                    <span
-                      className={`relative inline-flex h-2 w-2 rounded-full ${
-                        isInvestigating ? 'bg-red-500' : 'bg-green-500'
-                      }`}
-                    />
-                  </span>
-                  <span className="text-sm font-medium">
-                    {isInvestigating ? 'Alert' : 'Live'}
-                  </span>
-                </div>
-                <button
-                  onClick={() => setConfigOpen((v) => !v)}
-                  className="flex items-center justify-center rounded-lg bg-white p-2 transition-colors hover:bg-slate-50"
-                  data-testid="config-button"
-                  aria-label="Alert configuration"
-                >
-                  <ShieldAlert className="size-4 text-oui-dark-shade" />
-                </button>
-                <ViewToggleGroup activeView={activeView} onViewChange={setActiveView} />
+        {/* View toggle — top right */}
+        <div className={`absolute top-4 z-20 transition-all duration-500 ease-out ${configOpen ? 'right-[340px]' : 'right-4'}`}>
+          <ViewToggleGroup activeView={activeView} onViewChange={setActiveView} />
+        </div>
+        <div className="flex flex-1 shrink-0 flex-col items-center pb-10 pt-6 gap-4 transition-all duration-500 ease-out overflow-x-auto">
+          {/* Olly chat section */}
+          <div className="w-full max-w-[1000px] shrink-0">
+            <div className="rounded-xl px-6 py-6" data-section="olly">
+              <div className="flex flex-col items-center gap-4 mb-6">
+                <div className="scale-150"><OllyIcon size="large" logoSrc={isInvestigating ? (insightsReady ? './image/Logo-v2.svg' : './image/Logo-v3.svg') : undefined} /></div>
+                <h2 className="text-4xl font-normal text-oui-full-shade tracking-tight">What can I help you with today?</h2>
               </div>
-            </div>
-
-            {/* Content area based on active view */}
-            <div className="w-full flex-1 overflow-hidden mb-10">
-              {activeView === 'feed' && (
-                <FeedList items={MOCK_FEED_ITEMS} isInvestigating={isInvestigating} insightsReady={insightsReady} onStartWorkspace={handleStartInvestigationWorkspace} />
-              )}
-              {activeView === 'applicationMap' && <ApplicationMapView isInvestigating={isInvestigating} />}
-              {activeView === 'service' && <ServiceView isInvestigating={isInvestigating} />}
-            </div>
-          </div>
-
-          {/* Bottom: Ask Olly input + Suggested Prompts */}
-          <div className="w-[1000px] max-w-full px-6 shrink-0">
-            {/* Compact "Ask Olly" row — fades/slides out when expanded */}
-            <div
-              className="flex items-center gap-3 flex-nowrap overflow-x-auto scrollbar-none transition-all duration-300 ease-in-out"
-              style={{
-                opacity: askOllyExpanded ? 0 : 1,
-                maxHeight: askOllyExpanded ? 0 : 40,
-                marginBottom: askOllyExpanded ? 0 : 0,
-                pointerEvents: askOllyExpanded ? 'none' : 'auto',
-                overflow: 'hidden',
-              }}
-            >
-              <button
-                onClick={() => {
-                  setAskOllyExpanded(true);
-                  setTimeout(() => textareaRef.current?.focus(), 200);
-                }}
-                className="flex h-8 w-[160px] shrink-0 items-center gap-2 rounded-lg bg-white pl-3 pr-3 text-xs text-slate-400 tracking-tight transition-colors hover:bg-slate-50"
-                data-testid="ask-olly-button"
-              >
-                <span className="flex-1 text-left truncate leading-[18px]">Ask Olly</span>
-                <Mic className="size-4 shrink-0" />
-              </button>
-              <SuggestedPrompts onPromptClick={handlePromptClick} />
-            </div>
-
-            {/* Expanded textarea — grows in when expanded */}
-            <div
-              className="flex flex-col gap-3 transition-all duration-300 ease-in-out origin-bottom"
-              style={{
-                opacity: askOllyExpanded ? 1 : 0,
-                maxHeight: askOllyExpanded ? 200 : 0,
-                transform: askOllyExpanded ? 'translateY(0)' : 'translateY(8px)',
-                pointerEvents: askOllyExpanded ? 'auto' : 'none',
-                overflow: 'hidden',
-              }}
-            >
-              <SuggestedPrompts onPromptClick={handlePromptClick} />
+              {/* Unified chat input */}
               <div
-                className="flex flex-col rounded-lg bg-white transition-[max-width] duration-300 ease-in-out"
-                style={{ maxWidth: inputExpanded ? 1000 : 360 }}
+                className="flex flex-col rounded-xl bg-white overflow-hidden transition-all duration-500 ease-out cursor-text border border-transparent focus-within:border-oui-primary/70"
+                onClick={() => {
+                  if (!askOllyExpanded) {
+                    setAskOllyExpanded(true);
+                    setTimeout(() => textareaRef.current?.focus(), 100);
+                  }
+                }}
                 data-testid="input-group"
               >
                 <textarea
@@ -1422,61 +1338,118 @@ export function HomePage({ investigatingOverride = false }: { investigatingOverr
                   onKeyDown={handleKeyDown}
                   placeholder="Ask Olly anything. Type / for quick actions."
                   rows={1}
-                  style={{ height: 64 }}
-                  className="w-full resize-none border-0 bg-transparent px-3 pt-3 pb-1 text-xs text-oui-darkest-shade placeholder:text-slate-500 focus:outline-none"
+                  className={`w-full resize-none border-0 bg-transparent px-4 text-sm text-oui-darkest-shade placeholder:text-slate-400 focus:outline-none transition-all duration-500 ease-out ${
+                    askOllyExpanded ? 'pt-4 pb-2 h-[72px] leading-normal' : 'pt-[20px] pb-0 h-10 leading-none'
+                  }`}
                   data-testid="home-text-area"
                 />
-                <div className="flex items-center justify-between px-3 pb-3 pt-1.5">
+                <div
+                  className="flex items-center justify-between px-3 pb-3 pt-1 transition-all duration-500 ease-out overflow-hidden"
+                  style={{
+                    maxHeight: askOllyExpanded ? 48 : 0,
+                    opacity: askOllyExpanded ? 1 : 0,
+                  }}
+                >
                   <div className="flex items-center gap-2">
-                    <button
-                      className="flex size-6 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-500 transition-colors hover:bg-slate-50"
-                      aria-label="Attach"
-                    >
+                    <button className="flex size-6 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-500 transition-colors hover:bg-slate-50" aria-label="Attach">
                       <Plus className="size-4" />
                     </button>
-                    <button
-                      className="flex size-6 items-center justify-center text-slate-400 transition-colors hover:text-slate-600"
-                      aria-label="Mention"
-                    >
+                    <button className="flex size-6 items-center justify-center text-slate-400 transition-colors hover:text-slate-600" aria-label="Mention">
                       <AtSign className="size-4" />
                     </button>
-                    <button
-                      className="flex size-6 items-center justify-center text-slate-400 transition-colors hover:text-slate-600"
-                      aria-label="Command"
-                    >
+                    <button className="flex size-6 items-center justify-center text-slate-400 transition-colors hover:text-slate-600" aria-label="Command">
                       <SquareSlash className="size-4" />
                     </button>
-                    <button
-                      onClick={() => {
-                        setAskOllyExpanded(false);
-                        setTextValue('');
-                      }}
-                      className="flex size-6 items-center justify-center text-slate-400 transition-colors hover:text-slate-600"
-                      aria-label="Minimize"
-                    >
+                    <button onClick={(e) => { e.stopPropagation(); setAskOllyExpanded(false); setTextValue(''); }} className="flex size-6 items-center justify-center text-slate-400 transition-colors hover:text-slate-600" aria-label="Minimize">
                       <Minimize2 className="size-4" />
                     </button>
                   </div>
                   <div className="flex items-center gap-2">
-                    <button
-                      className="flex size-6 items-center justify-center rounded-full text-slate-400 transition-colors hover:text-slate-600"
-                      aria-label="Voice input"
-                    >
+                    <button className="flex size-6 items-center justify-center rounded-full text-slate-400 transition-colors hover:text-slate-600" aria-label="Voice input">
                       <Mic className="size-4" />
                     </button>
-                    <button
-                      onClick={handleSubmit}
-                      disabled={!textValue.trim()}
-                      className="flex size-6 items-center justify-center rounded-full bg-blue-600 text-white transition-colors hover:bg-blue-700 disabled:opacity-40"
-                      aria-label="Send message"
-                      data-testid="send-button"
-                    >
+                    <button onClick={handleSubmit} disabled={!textValue.trim()} className="flex size-6 items-center justify-center rounded-full bg-oui-primary text-white transition-colors hover:opacity-80 disabled:opacity-40" aria-label="Send message" data-testid="send-button">
                       <ArrowUp className="size-4" />
                     </button>
                   </div>
                 </div>
               </div>
+              {/* Suggestions below chat */}
+              <div className="mt-4">
+                <SuggestedPrompts onPromptClick={handlePromptClick} />
+              </div>
             </div>
+          </div>
+
+          {/* Insights content */}
+          <div className="relative flex flex-col items-center w-full max-w-[1000px]">
+            <div
+              className="flex flex-col items-center w-full px-6 overflow-y-auto border border-sky-900/60 rounded-xl"
+              style={{
+                height: insightsExpanded ? 'calc(100vh - 400px)' : 300,
+                transition: insightsExpanded
+                  ? 'height 700ms cubic-bezier(0.16, 1, 0.3, 1)'
+                  : 'height 500ms cubic-bezier(0.7, 0, 0.84, 0)',
+              }}
+            >
+
+            {/* Greeting row */}
+            <div className="flex w-full items-center justify-between pt-4 pb-4 border-b border-sky-900/60">
+              <h1
+                className="text-base font-normal text-black tracking-tight"
+                data-testid="greeting"
+              >
+                {isInvestigating
+                  ? 'Here are my insights on the disruptions I\'ve been investigating for you'
+                  : 'Here are the latest insights I\'ve gathered for you'}
+              </h1>
+              <div className="flex items-center gap-3 shrink-0">
+                <div
+                  className={`flex items-center gap-2 px-3 h-8 rounded-lg border ${
+                    isInvestigating
+                      ? 'border-red-400 bg-red-500/10 text-red-600'
+                      : 'border-green-400 bg-green-500/10 text-green-600'
+                  }`}
+                >
+                  <span className="relative flex h-2 w-2">
+                    <span className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 ${isInvestigating ? 'bg-red-500' : 'bg-green-500'}`} />
+                    <span className={`relative inline-flex h-2 w-2 rounded-full ${isInvestigating ? 'bg-red-500' : 'bg-green-500'}`} />
+                  </span>
+                  <span className="text-sm font-medium">{isInvestigating ? 'Alert' : 'Live'}</span>
+                </div>
+                <button
+                  onClick={() => setConfigOpen((v) => !v)}
+                  className={`flex items-center justify-center rounded-lg p-2 transition-colors ${configOpen ? 'bg-oui-primary text-white' : 'bg-oui-lightest-shade text-oui-dark-shade hover:bg-oui-light-shade'}`}
+                  data-testid="config-button"
+                  aria-label="Alert configuration"
+                >
+                  <ShieldAlert className="size-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Content area based on active view */}
+            <div className={`w-full flex-1 overflow-hidden transition-opacity duration-500 ease-out ${
+              insightsExpanded ? 'opacity-100' : 'opacity-90'
+            }`}>
+              {activeView === 'feed' && (
+                <FeedList items={MOCK_FEED_ITEMS} isInvestigating={isInvestigating} insightsReady={insightsReady} onStartWorkspace={handleStartInvestigationWorkspace} />
+              )}
+              {activeView === 'applicationMap' && <ApplicationMapView isInvestigating={isInvestigating} />}
+              {activeView === 'service' && <ServiceView isInvestigating={isInvestigating} />}
+            </div>
+            </div>
+
+            {/* Expand/collapse toggle */}
+            <button
+              onClick={() => setInsightsExpanded((v) => !v)}
+              className="absolute -bottom-5 left-1/2 -translate-x-1/2 z-10 flex size-10 items-center justify-center rounded-full bg-white shadow-lg ring-1 ring-sky-900/30 transition-all duration-700 ease-out hover:scale-105 active:scale-95 dark:bg-oui-lightest-shade"
+              aria-label={insightsExpanded ? 'Collapse insights' : 'Expand insights'}
+            >
+              <span className={`transition-transform duration-75 ${insightsExpanded ? 'rotate-180' : 'rotate-0'}`}>
+                <ChevronDown className="size-5 text-oui-darkest-shade" />
+              </span>
+            </button>
           </div>
         </div>
 

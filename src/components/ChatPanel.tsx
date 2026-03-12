@@ -255,7 +255,7 @@ export function ChatPanel({
 
   return (
     <div
-      className="flex flex-col h-full shrink-0 pb-6 overflow-hidden transition-[width] duration-300 ease-in-out"
+      className="flex flex-col h-full shrink-0 p-2 mb-4 mr-1 overflow-hidden transition-[width] duration-300 ease-in-out bg-white/5 backdrop-blur-md rounded-xl border border-white/10"
       style={{ width: settled ? 360 : '100%' }}
       data-testid="chat-panel"
     >
@@ -397,7 +397,7 @@ export function ChatPanel({
           <button
             onClick={handleSend}
             disabled={!inputValue.trim() || isSending}
-            className="flex size-6 items-center justify-center rounded-full bg-blue-600 text-white transition-colors hover:bg-blue-700 disabled:opacity-40"
+            className="flex size-6 items-center justify-center rounded-full bg-oui-primary text-white transition-colors hover:opacity-80 disabled:opacity-40"
             aria-label="Send message"
             data-testid="chat-panel-send"
           >

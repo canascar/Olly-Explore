@@ -130,7 +130,7 @@ export function WorkspaceHeader({ workspace, viewListCollapsed = false, onShare,
                 </div>
                 <button
                   onClick={() => { setIsPublic(!isPublic); handleShare(); }}
-                  className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full transition-colors ${isPublic ? 'bg-blue-600' : 'bg-slate-200'}`}
+                  className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full transition-colors ${isPublic ? 'bg-oui-primary' : 'bg-slate-200'}`}
                   role="switch"
                   aria-checked={isPublic}
                 >

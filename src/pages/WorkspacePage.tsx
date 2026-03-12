@@ -256,10 +256,7 @@ export function WorkspacePage() {
     >
       {/* Frosted overlay */}
       <div
-        className="pointer-events-none absolute inset-0 z-0"
-        style={{
-          backgroundImage: 'linear-gradient(161deg, rgba(255,255,255,0.3) 5%, rgba(204,230,255,0.3) 27%, rgba(255,255,255,0.3) 52%, rgba(229,229,229,0.3) 83%)',
-        }}
+        className="pointer-events-none absolute inset-0 z-0 frosted-overlay"
       />
 
       {/* Collapsed LeftNav */}
@@ -285,7 +282,7 @@ export function WorkspacePage() {
         />
 
         {/* Content: ChatPanel + Canvas + ViewList */}
-        <div className="flex flex-1 gap-3 overflow-hidden px-3">
+        <div className="flex flex-1 gap-3 overflow-hidden px-3 pb-3">
           <ChatPanel
             workspaceId={workspace.id}
             conversations={workspace.conversations}
