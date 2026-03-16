@@ -2,11 +2,6 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { toast } from 'sonner';
 import {
-  ListChecks,
-  Network,
-  Server,
-  ShieldAlert,
-  AlertTriangle,
   Plus,
   ArrowUp,
   ChevronDown,
@@ -15,6 +10,8 @@ import {
   AtSign,
   SquareSlash,
   Minimize2,
+  ShieldAlert,
+  AlertTriangle,
 } from 'lucide-react';
 import { LeftNav } from '@/components/LeftNav';
 import { OllyIcon } from '@/components/OllyIcon';
@@ -22,6 +19,7 @@ import { SuggestedPrompts } from '@/components/SuggestedPrompts';
 import { AlertSkillsPanel } from '@/components/AlertSkillsPanel';
 import { useOllyState } from '@/contexts/OllyStateContext';
 import { useWorkspace } from '@/contexts/WorkspaceContext';
+import { useTheme } from '@/contexts/ThemeContext';
 import { useAlertInvestigation } from '@/hooks/useAlertInvestigation';
 import type { FeedItem } from '@/types';
 
@@ -282,12 +280,6 @@ function formatTimestamp(date: Date): string {
   return `${m} ${d}, ${y} @ ${h}:${min}:${s}`;
 }
 
-function getGreeting(): string {
-  const hour = new Date().getHours();
-  if (hour < 12) return 'Good Morning';
-  if (hour < 18) return 'Good Afternoon';
-  return 'Good Evening';
-}
 
 /* ── Feed dot color by type ── */
 
@@ -586,7 +578,7 @@ function ServiceCard({ node, isInvestigating = false }: { node: ServiceNode; isI
   return (
     <div
       data-node-id={node.id}
-      className="flex w-[160px] flex-col gap-1.5 rounded-lg border border-slate-200 bg-white p-3 shadow-sm"
+      className="flex w-[160px] flex-col gap-1.5 rounded-lg border border-slate-200 bg-white/75 dark:bg-oui-lightest-shade/75 p-3 backdrop-blur-sm"
     >
       <div className="flex items-center gap-2">
         <span className={`size-2 rounded-full ${STATUS_DOT[effectiveStatus]}`} />
@@ -598,7 +590,7 @@ function ServiceCard({ node, isInvestigating = false }: { node: ServiceNode; isI
           <div className="text-[10px] text-slate-400">Requests</div>
           <div className="text-sm font-semibold text-slate-800">{node.requests}</div>
         </div>
-        <button className="text-xs text-blue-500 hover:underline">View</button>
+        <button className="text-xs text-oui-primary hover:underline">View</button>
       </div>
     </div>
   );
@@ -921,7 +913,7 @@ function ServiceView({ isInvestigating = false }: { isInvestigating?: boolean })
   };
 
   return (
-    <div className="flex h-full flex-col gap-0 overflow-auto scrollbar-none" data-testid="service-view">
+    <div className="flex h-full flex-col gap-0 overflow-auto scrollbar-none pt-2" data-testid="service-view">
       {/* ── Stage labels row ── */}
       <div className="flex">
         {stages.map((s, i) => (
@@ -1051,7 +1043,7 @@ function ServiceView({ isInvestigating = false }: { isInvestigating?: boolean })
       </div>
 
       {/* ── Divider ── */}
-      <div className="border-t border-slate-100 my-2" />
+      <div className="border-t border-sky-300/70 dark:border-sky-900 my-2" />
 
       {/* ── Service Health ── */}
       <div className="flex items-center justify-between pb-2">
@@ -1061,7 +1053,7 @@ function ServiceView({ isInvestigating = false }: { isInvestigating?: boolean })
 
       <div className="flex flex-col">
         {services.map((svc, idx) => (
-          <div key={svc.name} className="flex items-center gap-4 py-2.5 hover:bg-slate-50/40 transition-colors -mx-1 px-1 rounded">
+          <div key={svc.name} className="flex items-center gap-4 py-2.5 transition-colors hover:bg-white/60 px-4 rounded-lg">
             <div className="relative flex items-center justify-center">
               <span className="absolute inline-flex h-3 w-3 rounded-full opacity-20 animate-ping" style={{ backgroundColor: statusColors[svc.status] }} />
               <span className="relative h-2.5 w-2.5 rounded-full" style={{ backgroundColor: statusColors[svc.status] }} />
@@ -1109,26 +1101,25 @@ function ViewToggleGroup({
   onViewChange: (view: string) => void;
 }) {
   const views = [
-    { id: 'feed', icon: ListChecks },
-    { id: 'applicationMap', icon: Network },
-    { id: 'service', icon: Server },
+    { id: 'feed', label: 'Feed' },
+    { id: 'applicationMap', label: 'Application Map' },
+    { id: 'service', label: 'Services' },
   ];
 
   return (
     <div className="flex items-center rounded-lg overflow-hidden" data-testid="view-toggle">
       {views.map((view) => {
-        const Icon = view.icon;
         const isActive = activeView === view.id;
         return (
           <button
             key={view.id}
             onClick={() => onViewChange(view.id)}
-            className={`flex items-center justify-center p-2 ${
-              isActive ? 'bg-oui-primary' : 'bg-oui-lightest-shade'
-            } transition-colors hover:bg-oui-light-shade`}
-            aria-label={view.id}
+            className={`flex items-center justify-center px-4 py-2 text-xs font-medium ${
+              isActive ? 'bg-oui-primary text-white' : 'bg-oui-lightest-shade text-oui-dark-shade'
+            } transition-colors hover:bg-oui-light-shade/60`}
+            aria-label={view.label}
           >
-            <Icon className={`size-4 ${isActive ? 'text-white' : 'text-oui-dark-shade'}`} />
+            {view.label}
           </button>
         );
       })}
@@ -1140,6 +1131,7 @@ function ViewToggleGroup({
 
 export function HomePage({ investigatingOverride = false }: { investigatingOverride?: boolean }) {
   const { state: ollyState } = useOllyState();
+  const { mode: themeMode } = useTheme();
   const { createWorkspace, addCanvasPage, addConversation } = useWorkspace();
   const navigate = useNavigate();
   const location = useLocation();
@@ -1147,21 +1139,25 @@ export function HomePage({ investigatingOverride = false }: { investigatingOverr
   const [textValue, setTextValue] = useState('');
   const [configOpen, setConfigOpen] = useState(false);
   const [activeView, setActiveView] = useState('feed');
-  const [insightsExpanded, setInsightsExpanded] = useState(false);
-  const [inputExpanded, setInputExpanded] = useState(!fromWorkspace);
+  const [_inputExpanded, setInputExpanded] = useState(!fromWorkspace);
   const [navMode, setNavMode] = useState<'collapsed' | 'expanded'>('collapsed');
   const [askOllyExpanded, setAskOllyExpanded] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const lastScrollTopRef = useRef(0);
+  const [headerScrollProgress, setHeaderScrollProgress] = useState(0);
 
-  // Collapse textarea back to "Ask Olly" when user scrolls down a certain amount
+  // Track scroll for header shadow/border and textarea collapse
   useEffect(() => {
     const container = scrollContainerRef.current;
     if (!container) return;
 
     const handleScroll = () => {
       const currentScrollTop = container.scrollTop;
+
+      // Fade header border/shadow over first 100px of scroll
+      setHeaderScrollProgress(Math.min(currentScrollTop / 100, 1));
+
       const delta = currentScrollTop - lastScrollTopRef.current;
 
       // If scrolling down by more than 80px from where they last were, collapse
@@ -1281,10 +1277,6 @@ export function HomePage({ investigatingOverride = false }: { investigatingOverr
     navigate(`/workspace/${workspace.id}`, { state: { fromHome: true, investigating: true } });
   };
 
-  const overlayGradient = isInvestigating
-    ? 'linear-gradient(161deg, rgba(255,255,255,0.6) 5%, rgba(222,201,255,0.6) 27%, rgba(255,255,255,0.6) 52%, rgba(229,229,229,0.6) 83%)'
-    : 'linear-gradient(161deg, rgba(255,255,255,0.6) 5%, rgba(204,230,255,0.6) 27%, rgba(255,255,255,0.6) 52%, rgba(229,229,229,0.6) 83%)';
-
   return (
     <div
       className={`flex h-screen ${isInvestigating ? 'animate-gradient-bg-investigating' : 'animate-gradient-bg'}`}
@@ -1308,11 +1300,24 @@ export function HomePage({ investigatingOverride = false }: { investigatingOverr
 
       {/* Main Content Area */}
       <main className="relative z-10 flex flex-1 overflow-hidden">
-        {/* View toggle — top right */}
-        <div className={`absolute top-4 z-20 transition-all duration-500 ease-out ${configOpen ? 'right-[340px]' : 'right-4'}`}>
-          <ViewToggleGroup activeView={activeView} onViewChange={setActiveView} />
+        {/* Fixed header with toggle */}
+        <div
+          className={`absolute top-0 left-0 z-20 flex items-center justify-end gap-3 px-4 py-3 backdrop-blur-md transition-[right,border-color,box-shadow] duration-500 ease-out ${configOpen ? 'right-[320px]' : 'right-0'}`}
+          style={{
+            borderBottom: `1px solid ${themeMode === 'dark' ? `rgba(12, 74, 110, ${headerScrollProgress})` : `rgba(125, 211, 252, ${headerScrollProgress * 0.7})`}`,
+            boxShadow: `0 10px 15px -3px rgba(0, 0, 0, ${headerScrollProgress * 0.1}), 0 4px 6px -4px rgba(0, 0, 0, ${headerScrollProgress * 0.1})`,
+          }}
+        >
+          <button
+            onClick={() => setConfigOpen((v) => !v)}
+            className={`flex items-center justify-center rounded-lg p-2 transition-colors ${configOpen ? 'bg-oui-primary text-white' : 'bg-oui-lightest-shade text-oui-dark-shade hover:bg-oui-light-shade/60'}`}
+            data-testid="config-button"
+            aria-label="Alert configuration"
+          >
+            <ShieldAlert className="size-4" />
+          </button>
         </div>
-        <div className="flex flex-1 shrink-0 flex-col items-center pb-10 pt-6 gap-4 transition-all duration-500 ease-out overflow-x-auto">
+        <div ref={scrollContainerRef} className="flex flex-1 flex-col items-center pb-10 pt-14 gap-4 transition-all duration-500 ease-out overflow-y-auto overflow-x-auto">
           {/* Olly chat section */}
           <div className="w-full max-w-[1000px] shrink-0">
             <div className="rounded-xl px-6 py-6" data-section="olly">
@@ -1322,7 +1327,7 @@ export function HomePage({ investigatingOverride = false }: { investigatingOverr
               </div>
               {/* Unified chat input */}
               <div
-                className="flex flex-col rounded-xl bg-white overflow-hidden transition-all duration-500 ease-out cursor-text border border-transparent focus-within:border-oui-primary/70"
+                className="flex flex-col rounded-xl bg-white/80 dark:bg-oui-lightest-shade/80 overflow-hidden transition-all duration-500 ease-out cursor-text border border-transparent focus-within:border-oui-primary/70 focus-within:bg-white/90 focus-within:dark:bg-oui-lightest-shade/90"
                 onClick={() => {
                   if (!askOllyExpanded) {
                     setAskOllyExpanded(true);
@@ -1382,30 +1387,22 @@ export function HomePage({ investigatingOverride = false }: { investigatingOverr
           </div>
 
           {/* Insights content */}
-          <div className="relative flex flex-col items-center w-full max-w-[1000px]">
+          <div className="relative flex flex-col items-center w-full max-w-[1000px] px-4">
             <div
-              className="flex flex-col items-center w-full px-6 overflow-y-auto border border-sky-900/60 rounded-xl"
-              style={{
-                height: insightsExpanded ? 'calc(100vh - 400px)' : 300,
-                transition: insightsExpanded
-                  ? 'height 700ms cubic-bezier(0.16, 1, 0.3, 1)'
-                  : 'height 500ms cubic-bezier(0.7, 0, 0.84, 0)',
-              }}
+              className="flex flex-col items-center w-full overflow-y-auto px-2"
             >
 
-            {/* Greeting row */}
-            <div className="flex w-full items-center justify-between pt-4 pb-4 border-b border-sky-900/60">
-              <h1
-                className="text-base font-normal text-black tracking-tight"
-                data-testid="greeting"
-              >
-                {isInvestigating
-                  ? 'Here are my insights on the disruptions I\'ve been investigating for you'
-                  : 'Here are the latest insights I\'ve gathered for you'}
-              </h1>
-              <div className="flex items-center gap-3 shrink-0">
+            {/* Header row */}
+            <div className="flex w-full items-center justify-between pt-4 pb-4 border-b border-sky-300/70 dark:border-sky-900">
+              <div className="flex items-center gap-3">
+                <h1
+                  className="text-2xl font-normal text-oui-full-shade tracking-tight"
+                  data-testid="greeting"
+                >
+                  Latest updates
+                </h1>
                 <div
-                  className={`flex items-center gap-2 px-3 h-8 rounded-lg border ${
+                  className={`flex items-center gap-2 px-3 h-7 rounded-lg border ${
                     isInvestigating
                       ? 'border-red-400 bg-red-500/10 text-red-600'
                       : 'border-green-400 bg-green-500/10 text-green-600'
@@ -1415,23 +1412,14 @@ export function HomePage({ investigatingOverride = false }: { investigatingOverr
                     <span className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 ${isInvestigating ? 'bg-red-500' : 'bg-green-500'}`} />
                     <span className={`relative inline-flex h-2 w-2 rounded-full ${isInvestigating ? 'bg-red-500' : 'bg-green-500'}`} />
                   </span>
-                  <span className="text-sm font-medium">{isInvestigating ? 'Alert' : 'Live'}</span>
+                  <span className="text-xs font-medium">{isInvestigating ? 'Alert' : 'Live'}</span>
                 </div>
-                <button
-                  onClick={() => setConfigOpen((v) => !v)}
-                  className={`flex items-center justify-center rounded-lg p-2 transition-colors ${configOpen ? 'bg-oui-primary text-white' : 'bg-oui-lightest-shade text-oui-dark-shade hover:bg-oui-light-shade'}`}
-                  data-testid="config-button"
-                  aria-label="Alert configuration"
-                >
-                  <ShieldAlert className="size-4" />
-                </button>
               </div>
+              <ViewToggleGroup activeView={activeView} onViewChange={setActiveView} />
             </div>
 
             {/* Content area based on active view */}
-            <div className={`w-full flex-1 overflow-hidden transition-opacity duration-500 ease-out ${
-              insightsExpanded ? 'opacity-100' : 'opacity-90'
-            }`}>
+            <div className="w-full flex-1 overflow-hidden">
               {activeView === 'feed' && (
                 <FeedList items={MOCK_FEED_ITEMS} isInvestigating={isInvestigating} insightsReady={insightsReady} onStartWorkspace={handleStartInvestigationWorkspace} />
               )}
@@ -1439,17 +1427,6 @@ export function HomePage({ investigatingOverride = false }: { investigatingOverr
               {activeView === 'service' && <ServiceView isInvestigating={isInvestigating} />}
             </div>
             </div>
-
-            {/* Expand/collapse toggle */}
-            <button
-              onClick={() => setInsightsExpanded((v) => !v)}
-              className="absolute -bottom-5 left-1/2 -translate-x-1/2 z-10 flex size-10 items-center justify-center rounded-full bg-white shadow-lg ring-1 ring-sky-900/30 transition-all duration-700 ease-out hover:scale-105 active:scale-95 dark:bg-oui-lightest-shade"
-              aria-label={insightsExpanded ? 'Collapse insights' : 'Expand insights'}
-            >
-              <span className={`transition-transform duration-75 ${insightsExpanded ? 'rotate-180' : 'rotate-0'}`}>
-                <ChevronDown className="size-5 text-oui-darkest-shade" />
-              </span>
-            </button>
           </div>
         </div>
 

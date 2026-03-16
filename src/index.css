@@ -9,7 +9,7 @@
     /* Ocean Light */
     --oui-empty-shade: 240 249 255;
     --oui-lightest-shade: 224 242 254;
-    --oui-light-shade: 186 230 253;
+    --oui-light-shade: 125 211 252;
     --oui-medium-shade: 56 189 248;
     --oui-dark-shade: 3 105 161;
     --oui-darkest-shade: 12 74 110;
@@ -62,7 +62,7 @@
     /* Ocean Dark */
     --oui-empty-shade: 2 6 12;
     --oui-lightest-shade: 4 12 22;
-    --oui-light-shade: 8 24 40;
+    --oui-light-shade: 20 50 75;
     --oui-medium-shade: 56 142 186;
     --oui-dark-shade: 125 196 232;
     --oui-darkest-shade: 210 235 250;
@@ -186,25 +186,25 @@
 }
 
 .animate-gradient-bg {
-  background: linear-gradient(241deg, #f0f9ff 0%, #bae6fd 28%, #f0f9ff 61%, #e0f2fe 100%);
+  background: linear-gradient(241deg, #94a3b8 0%, #a5d0f0 28%, #e2e8f0 61%, #cbd5e1 100%);
   background-size: 200% 200%;
   animation: gradient-drift 12s ease-in-out infinite;
 }
 
 .dark .animate-gradient-bg {
-  background: linear-gradient(241deg, #020610 0%, #06243e 28%, #020610 61%, #041828 100%);
+  background: linear-gradient(241deg, #0a1628 0%, #0e3a5c 28%, #0a1628 61%, #0c2e4a 100%);
   background-size: 200% 200%;
   animation: gradient-drift 12s ease-in-out infinite;
 }
 
 .animate-gradient-bg-investigating {
-  background: linear-gradient(241deg, #f0f9ff 0%, #fecdd3 28%, #f0f9ff 61%, #e0f2fe 100%);
+  background: linear-gradient(241deg, #e2e8f0 0%, #fecdd3 28%, #e2e8f0 61%, #cbd5e1 100%);
   background-size: 200% 200%;
   animation: gradient-drift 12s ease-in-out infinite;
 }
 
 .dark .animate-gradient-bg-investigating {
-  background: linear-gradient(241deg, #020610 0%, #3e1024 28%, #020610 61%, #041828 100%);
+  background: linear-gradient(241deg, #0a1628 0%, #5c1a38 28%, #0a1628 61%, #0c2e4a 100%);
   background-size: 200% 200%;
   animation: gradient-drift 12s ease-in-out infinite;
 }

@@ -519,7 +519,7 @@ export function Canvas({ pages, activePageId, onPageSelect, onAddMockPage, hypot
               data-testid={`canvas-page-${page.id}`}
             >
               {errorPageIds.has(page.id) ? (
-                <div className="flex h-full flex-col items-center justify-center rounded-lg bg-white py-8" data-testid={`canvas-page-error-${page.id}`}>
+                <div className="flex h-full flex-col items-center justify-center rounded-lg bg-white/75 dark:bg-oui-lightest-shade/75 py-8" data-testid={`canvas-page-error-${page.id}`}>
                   <AlertTriangle className="size-10 mb-3 text-red-500" />
                   <p className="text-sm font-medium text-slate-900 mb-1">Failed to load page</p>
                   <p className="text-xs text-slate-400 mb-4">Something went wrong loading "{page.title}".</p>
@@ -534,7 +534,7 @@ export function Canvas({ pages, activePageId, onPageSelect, onAddMockPage, hypot
                   </Button>
                 </div>
               ) : (
-                <div className="relative h-full rounded-lg bg-white p-4 overflow-auto scrollbar-none">
+                <div className="relative h-full rounded-lg bg-white/75 dark:bg-oui-lightest-shade/75 p-4 overflow-auto scrollbar-none">
                   {page.type in PAGE_TYPES && !page.content?.startsWith('mock-') ? (
                     <PageTypeRouter
                       page={page}

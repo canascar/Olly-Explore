@@ -93,7 +93,7 @@ export function WorkspaceHeader({ workspace, viewListCollapsed = false, onShare,
       </div>
 
       {/* Right: data sources + actions */}
-      <div className="flex items-center shrink-0" style={{ gap: '9px' }}>
+      <div className="flex items-center shrink-0 mr-3" style={{ gap: '9px' }}>
         {/* Cluster names */}
         <div className="flex items-center gap-2 text-xs text-oui-dark-shade">
           {['otel-domain', 'os219', 'xiaosi233'].map((name, i) => (
@@ -107,7 +107,7 @@ export function WorkspaceHeader({ workspace, viewListCollapsed = false, onShare,
         <Dialog>
           <DialogTrigger render={
             <button
-              className="flex items-center justify-center rounded-lg p-2 transition-colors hover:bg-white/60 bg-white/40 backdrop-blur-md border border-white/60 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.7),inset_0_-1px_0_0_rgba(255,255,255,0.2)]"
+              className="flex items-center justify-center rounded-lg p-2 transition-colors hover:bg-oui-light-shade/40 bg-oui-lightest-shade border border-oui-light-shade/40"
               aria-label="Share workspace"
               data-testid="share-button"
             />
@@ -179,7 +179,7 @@ export function WorkspaceHeader({ workspace, viewListCollapsed = false, onShare,
         <DropdownMenu>
           <DropdownMenuTrigger render={
             <button
-              className="flex items-center justify-center rounded-lg p-2 transition-colors hover:bg-white/60 bg-white/40 backdrop-blur-md border border-white/60 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.7),inset_0_-1px_0_0_rgba(255,255,255,0.2)]"
+              className="flex items-center justify-center rounded-lg p-2 transition-colors hover:bg-oui-light-shade/40 bg-oui-lightest-shade border border-oui-light-shade/40"
               aria-label="More options"
               data-testid="settings-button"
             />
@@ -209,7 +209,7 @@ export function WorkspaceHeader({ workspace, viewListCollapsed = false, onShare,
 
         <button
           onClick={onMenu}
-          className="flex items-center justify-center rounded-lg p-2 transition-colors hover:bg-white/60 bg-white/40 backdrop-blur-md border border-white/60 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.7),inset_0_-1px_0_0_rgba(255,255,255,0.2)]"
+          className="flex items-center justify-center rounded-lg p-2 transition-colors hover:bg-oui-light-shade/40 bg-oui-lightest-shade border border-oui-light-shade/40"
           aria-label="Menu"
         >
           {viewListCollapsed ? (

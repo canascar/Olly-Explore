@@ -77,7 +77,7 @@ export function ViewList({
       <div className="flex items-center justify-center">
         <DropdownMenu>
           <DropdownMenuTrigger
-            className="flex h-[36px] w-full flex-row items-center justify-center gap-2 rounded-lg transition-colors cursor-pointer bg-white/40 backdrop-blur-md border border-white/60 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.7),inset_0_-1px_0_0_rgba(255,255,255,0.2)] hover:bg-white/60"
+            className="flex h-[36px] w-full flex-row items-center justify-center gap-2 rounded-lg transition-colors cursor-pointer bg-oui-lightest-shade border border-oui-light-shade/40 hover:bg-oui-light-shade/40"
             aria-label="Add page"
             data-testid="view-list-add-btn"
           >
@@ -120,8 +120,8 @@ export function ViewList({
                       <div
                         role="button"
                         tabIndex={0}
-                        className={`group relative flex h-[80px] flex-col items-center justify-center gap-2 rounded-lg cursor-pointer transition-colors bg-white/40 backdrop-blur-md border border-white/60 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.7),inset_0_-1px_0_0_rgba(255,255,255,0.2)] hover:bg-white/60 ${
-                          isActive ? 'ring-2 ring-oui-link' : ''
+                        className={`group relative flex h-[80px] flex-col items-center justify-center gap-2 rounded-lg cursor-pointer transition-colors bg-oui-lightest-shade border border-oui-light-shade/40 hover:bg-oui-light-shade/40 ${
+                          isActive ? 'border-oui-primary' : ''
                         }`}
                         onClick={() => onPageClick(page.id)}
                         onKeyDown={(e) => {

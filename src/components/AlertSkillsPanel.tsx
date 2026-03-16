@@ -96,14 +96,14 @@ function ToggleSwitch({
       aria-checked={checked}
       onClick={onChange}
       className={`relative inline-flex h-[14px] w-[26px] shrink-0 cursor-pointer rounded-full transition-colors ${
-        checked ? 'bg-oui-link' : 'bg-oui-light-shade'
+        checked ? 'bg-oui-primary' : 'bg-oui-light-shade'
       }`}
     >
       <span
-        className={`pointer-events-none inline-block size-3 rounded-full bg-white shadow-sm transition-transform ${
+        className={`pointer-events-none inline-block size-3 rounded-full shadow-sm transition-transform ${
           checked ? 'translate-x-[13px]' : 'translate-x-px'
         }`}
-        style={{ marginTop: '1px' }}
+        style={{ marginTop: '1px', backgroundColor: '#fff' }}
       />
     </button>
   );

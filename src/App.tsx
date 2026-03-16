@@ -4,8 +4,8 @@ import { WorkspaceProvider } from '@/contexts/WorkspaceContext';
 import { ThemeProvider } from '@/contexts/ThemeContext';
 import { HomePage } from '@/pages/HomePage';
 import { WorkspacePage } from '@/pages/WorkspacePage';
+import { DesignSystemPage } from '@/pages/DesignSystemPage';
 import { Toaster } from '@/components/ui/sonner';
-import { ThemeSwitcher } from '@/components/ThemeSwitcher';
 
 function App() {
   return (
@@ -16,11 +16,11 @@ function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/workspace/:workspaceId" element={<WorkspacePage />} />
+            <Route path="/design-system" element={<DesignSystemPage />} />
               <Route path="/investigate" element={<HomePage investigatingOverride />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
             <Toaster />
-            <ThemeSwitcher />
           </WorkspaceProvider>
         </OllyStateProvider>
       </ThemeProvider>

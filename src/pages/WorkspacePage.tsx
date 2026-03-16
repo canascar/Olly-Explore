@@ -268,6 +268,7 @@ export function WorkspacePage() {
         isInvestigating={isInvestigating}
         logoOverride={logoOverride}
         animate={fromHome}
+        chatCollapsed={chatCollapsed}
       />
 
       {/* Right panel */}

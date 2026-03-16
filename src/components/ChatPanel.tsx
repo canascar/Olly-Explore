@@ -261,6 +261,9 @@ export function ChatPanel({
     >
       {/* Header */}
       <div className="flex h-6 items-center gap-3 shrink-0 mb-6">
+        <div className={`transition-transform duration-700 ease-out ${settled ? '' : 'animate-spin'}`}>
+          <OllyIcon size="small" />
+        </div>
         <span
           className="flex-1 truncate text-sm text-slate-500"
           data-testid="chat-panel-conversation-name"
