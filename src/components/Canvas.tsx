@@ -151,7 +151,7 @@ function ParagraphPage({
           return (
             <div key={i} className="flex flex-wrap items-center gap-2">
               {block.slice(6, -1).split('|').map((tag, j) => (
-                <span key={j} className="rounded-lg bg-red-700 px-2.5 py-1.5 text-xs text-white">
+                <span key={j} className="rounded-full bg-red-700 px-2.5 py-1.5 text-xs text-white">
                   {tag.trim()}
                 </span>
               ))}
@@ -217,7 +217,7 @@ function ParagraphPage({
                     {viewMatch && onPageSelect && (
                       <button
                         onClick={() => handleView(viewMatch[1])}
-                        className="shrink-0 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-600 hover:bg-slate-50 transition-colors"
+                        className="shrink-0 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-600 hover:bg-slate-50 transition-colors"
                       >
                         View
                       </button>
@@ -363,20 +363,20 @@ function HypothesisPage({
         {mockKey && onAddMockPage && (
           <div className="flex items-center gap-2">
             {confidence && (
-              <span className={`rounded-md px-2.5 py-1.5 text-xs font-medium ${confidence.textColor} ${confidence.bgColor}`}>
+              <span className={`rounded-full px-2.5 py-1.5 text-xs font-medium ${confidence.textColor} ${confidence.bgColor}`}>
                 {confidence.level} confidence · {confidence.percent}%
               </span>
             )}
             <button
               onClick={handleShowLogs}
-              className="flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-600 hover:bg-slate-50 transition-colors"
+              className="flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-600 hover:bg-slate-50 transition-colors"
             >
               <Compass className="size-3" />
               Show logs
             </button>
             <button
               onClick={handleShowTraces}
-              className="flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-600 hover:bg-slate-50 transition-colors"
+              className="flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-600 hover:bg-slate-50 transition-colors"
             >
               <Compass className="size-3" />
               Show traces

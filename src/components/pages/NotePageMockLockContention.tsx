@@ -58,7 +58,7 @@ export function NotePageMockLockContention() {
         <h2 className="text-base font-semibold text-slate-900 tracking-tight">
           {NOTE_CONTENT.title}
         </h2>
-        <button className="flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-600 hover:bg-slate-50 transition-colors shrink-0">
+        <button className="flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-600 hover:bg-slate-50 transition-colors shrink-0">
           <Code className="size-3" />
           Fix in IDE
         </button>

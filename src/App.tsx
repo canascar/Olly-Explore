@@ -5,6 +5,7 @@ import { ThemeProvider } from '@/contexts/ThemeContext';
 import { HomePage } from '@/pages/HomePage';
 import { WorkspacePage } from '@/pages/WorkspacePage';
 import { DesignSystemPage } from '@/pages/DesignSystemPage';
+import { LatestUpdatesPage } from '@/pages/LatestUpdatesPage';
 import { Toaster } from '@/components/ui/sonner';
 
 function App() {
@@ -15,6 +16,7 @@ function App() {
           <WorkspaceProvider>
             <Routes>
               <Route path="/" element={<HomePage />} />
+              <Route path="/latest-updates" element={<LatestUpdatesPage />} />
               <Route path="/workspace/:workspaceId" element={<WorkspacePage />} />
             <Route path="/design-system" element={<DesignSystemPage />} />
               <Route path="/investigate" element={<HomePage investigatingOverride />} />

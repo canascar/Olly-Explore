@@ -25,12 +25,12 @@ import type { FeedItem } from '@/types';
 
 /* ── Mock data ── */
 
-interface FeedItemExtended extends FeedItem {
+export interface FeedItemExtended extends FeedItem {
   domain?: string;
   sources?: string[];
 }
 
-const MOCK_FEED_ITEMS: FeedItemExtended[] = [
+export const MOCK_FEED_ITEMS: FeedItemExtended[] = [
   {
     id: '1',
     type: 'event',
@@ -334,7 +334,7 @@ function FeedRow({ item }: { item: FeedItemExtended }) {
 
 /* ── Feed list ── */
 
-function FeedList({ items, isInvestigating = false, insightsReady = true, onStartWorkspace }: { items: FeedItemExtended[]; isInvestigating?: boolean; insightsReady?: boolean; onStartWorkspace?: () => void }) {
+export function FeedList({ items, isInvestigating = false, insightsReady = true, onStartWorkspace }: { items: FeedItemExtended[]; isInvestigating?: boolean; insightsReady?: boolean; onStartWorkspace?: () => void }) {
   const [chartsExpanded, setChartsExpanded] = useState(false);
   return (
     <div className="h-full w-full overflow-y-auto scrollbar-none">
@@ -377,16 +377,16 @@ function FeedList({ items, isInvestigating = false, insightsReady = true, onStar
               <div className="flex items-center justify-between w-full mt-3 animate-in fade-in duration-500">
                 <div className="flex items-center gap-3">
                   <AlertTriangle className="size-4 text-red-600" />
-                  <span className="rounded-lg bg-red-700 px-2 py-1.5 text-xs text-white">
+                  <span className="rounded-full bg-red-700 px-2 py-1.5 text-xs text-white">
                     Payment service
                   </span>
-                  <span className="rounded-lg bg-red-700 px-2 py-1.5 text-xs text-white">
+                  <span className="rounded-full bg-red-700 px-2 py-1.5 text-xs text-white">
                     20,000 Impacted customers
                   </span>
-                  <span className="rounded-lg bg-red-700 px-2 py-1.5 text-xs text-white">
+                  <span className="rounded-full bg-red-700 px-2 py-1.5 text-xs text-white">
                     Sev-1
                   </span>
-                  <span className="rounded-lg bg-red-700 px-2 py-1.5 text-xs text-white">
+                  <span className="rounded-full bg-red-700 px-2 py-1.5 text-xs text-white">
                     Security risk
                   </span>
                 </div>
@@ -634,7 +634,7 @@ const INVESTIGATE_ERROR_NODES = new Set([
   'frontend', 'cloudfront', 'orders-db', 'notification', 'user-db', 'email',
 ]);
 
-function ApplicationMapView({ isInvestigating = false }: { isInvestigating?: boolean }) {
+export function ApplicationMapView({ isInvestigating = false }: { isInvestigating?: boolean }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [lines, setLines] = useState<{ x1: number; y1: number; x2: number; y2: number; isError: boolean; connKey: string }[]>([]);
 
@@ -759,7 +759,7 @@ function ApplicationMapView({ isInvestigating = false }: { isInvestigating?: boo
   );
 }
 
-function ServiceView({ isInvestigating = false }: { isInvestigating?: boolean }) {
+export function ServiceView({ isInvestigating = false }: { isInvestigating?: boolean }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
     const t = requestAnimationFrame(() => setMounted(true));
@@ -1093,7 +1093,7 @@ function ServiceView({ isInvestigating = false }: { isInvestigating?: boolean })
 
 /* ── View Toggle Group ── */
 
-function ViewToggleGroup({
+export function ViewToggleGroup({
   activeView,
   onViewChange,
 }: {
@@ -1317,9 +1317,9 @@ export function HomePage({ investigatingOverride = false }: { investigatingOverr
             <ShieldAlert className="size-4" />
           </button>
         </div>
-        <div ref={scrollContainerRef} className="flex flex-1 flex-col items-center pb-10 pt-14 gap-4 transition-all duration-500 ease-out overflow-y-auto overflow-x-auto">
+        <div ref={scrollContainerRef} className="flex flex-1 flex-col items-center justify-center pb-10 pt-14 px-6 gap-4 transition-all duration-500 ease-out overflow-y-auto overflow-x-auto">
           {/* Olly chat section */}
-          <div className="w-full max-w-[1000px] shrink-0">
+          <div className="w-full max-w-[800px] shrink-0">
             <div className="rounded-xl px-6 py-6" data-section="olly">
               <div className="flex flex-col items-center gap-4 mb-6">
                 <div className="scale-150"><OllyIcon size="large" logoSrc={isInvestigating ? (insightsReady ? './image/Logo-v2.svg' : './image/Logo-v3.svg') : undefined} /></div>
@@ -1386,48 +1386,6 @@ export function HomePage({ investigatingOverride = false }: { investigatingOverr
             </div>
           </div>
 
-          {/* Insights content */}
-          <div className="relative flex flex-col items-center w-full max-w-[1000px] px-4">
-            <div
-              className="flex flex-col items-center w-full overflow-y-auto px-2"
-            >
-
-            {/* Header row */}
-            <div className="flex w-full items-center justify-between pt-4 pb-4 border-b border-sky-300/70 dark:border-sky-900">
-              <div className="flex items-center gap-3">
-                <h1
-                  className="text-2xl font-normal text-oui-full-shade tracking-tight"
-                  data-testid="greeting"
-                >
-                  Latest updates
-                </h1>
-                <div
-                  className={`flex items-center gap-2 px-3 h-7 rounded-lg border ${
-                    isInvestigating
-                      ? 'border-red-400 bg-red-500/10 text-red-600'
-                      : 'border-green-400 bg-green-500/10 text-green-600'
-                  }`}
-                >
-                  <span className="relative flex h-2 w-2">
-                    <span className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 ${isInvestigating ? 'bg-red-500' : 'bg-green-500'}`} />
-                    <span className={`relative inline-flex h-2 w-2 rounded-full ${isInvestigating ? 'bg-red-500' : 'bg-green-500'}`} />
-                  </span>
-                  <span className="text-xs font-medium">{isInvestigating ? 'Alert' : 'Live'}</span>
-                </div>
-              </div>
-              <ViewToggleGroup activeView={activeView} onViewChange={setActiveView} />
-            </div>
-
-            {/* Content area based on active view */}
-            <div className="w-full flex-1 overflow-hidden">
-              {activeView === 'feed' && (
-                <FeedList items={MOCK_FEED_ITEMS} isInvestigating={isInvestigating} insightsReady={insightsReady} onStartWorkspace={handleStartInvestigationWorkspace} />
-              )}
-              {activeView === 'applicationMap' && <ApplicationMapView isInvestigating={isInvestigating} />}
-              {activeView === 'service' && <ServiceView isInvestigating={isInvestigating} />}
-            </div>
-            </div>
-          </div>
         </div>
 
         {/* Alert & Skills Panel */}

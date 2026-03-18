@@ -1,8 +1,7 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import {
-  Home,
   SquareTerminal,
   Keyboard,
   Info,
@@ -12,6 +11,9 @@ import {
   PanelRightClose,
   PanelLeftClose,
   ChevronDown,
+  PlusCircle,
+  LayoutDashboard,
+  Newspaper,
 } from 'lucide-react';
 import { useWorkspace } from '@/contexts/WorkspaceContext';
 import { useOllyState } from '@/contexts/OllyStateContext';
@@ -113,7 +115,7 @@ export function LeftNav({
 
   return (
     <div
-      className={`group relative z-30 flex h-full shrink-0 transition-[width] duration-300 ease-in-out ${className}`}
+      className={`group relative z-30 flex h-full shrink-0 flex-col bg-white/50 transition-[width] duration-300 ease-in-out ${className}`}
       style={{ width: animatingWidth }}
     >
       {/* Floating collapse button — right edge, visible on hover (expanded only) */}
@@ -127,6 +129,7 @@ export function LeftNav({
         </button>
       )}
 
+      <div className="flex-1 min-h-0 overflow-hidden">
       {displayMode === 'collapsed' ? (
         <CollapsedNav
           allWorkspaces={workspaces}
@@ -150,6 +153,9 @@ export function LeftNav({
           className=""
         />
       )}
+      </div>
+
+      <UtilityBar collapsed={displayMode === 'collapsed'} />
     </div>
   );
 }
@@ -168,34 +174,113 @@ function ExpandedNav({
   className: string;
 }) {
   const navigate = useNavigate();
-  const [filter, setFilter] = useState<'public' | 'my'>('public');
+  const location = useLocation();
   const [search, setSearch] = useState('');
-  const [workspacesOpen, setWorkspacesOpen] = useState(true);
+  const [recentsOpen, setRecentsOpen] = useState(true);
+  const [workspacesOpen, setWorkspacesOpen] = useState(false);
 
-  const filteredWorkspaces = useMemo(() => {
-    const byPrivacy = allWorkspaces.filter((ws) =>
-      filter === 'public' ? ws.privacy === 'public' : ws.privacy === 'private'
-    );
-    if (!search.trim()) return byPrivacy;
+  const recentWorkspaces = useMemo(() => {
+    const my = allWorkspaces.filter((ws) => ws.privacy === 'private');
+    if (!search.trim()) return my;
     const q = search.toLowerCase();
-    return byPrivacy.filter((ws) => ws.name.toLowerCase().includes(q));
-  }, [allWorkspaces, filter, search]);
+    return my.filter((ws) => ws.name.toLowerCase().includes(q));
+  }, [allWorkspaces, search]);
+
+  const publicWorkspaces = useMemo(() => {
+    const pub = allWorkspaces.filter((ws) => ws.privacy === 'public');
+    if (!search.trim()) return pub;
+    const q = search.toLowerCase();
+    return pub.filter((ws) => ws.name.toLowerCase().includes(q));
+  }, [allWorkspaces, search]);
 
   return (
       <nav
         data-testid="left-nav"
         data-mode="expanded"
-        className={`flex h-full w-full flex-col items-center justify-between overflow-hidden bg-white/50 pt-6 ${className}`}
+        className={`flex h-full w-full flex-col items-center justify-between overflow-hidden pt-6 ${className}`}
       >
         <div className="flex w-full flex-1 min-h-0 flex-col items-center gap-3 px-4">
-          <button className="flex items-center justify-center shrink-0 cursor-pointer px-1" onClick={() => navigate('/')}>
-            <span className="text-base font-semibold leading-none">
-              <span className="text-[#003B5C]">Open</span><span className="text-[#0082AC]">Search</span>
+          <button className="flex w-full items-center shrink-0 cursor-pointer px-1" onClick={() => navigate('/')}>
+            <span className="text-lg font-normal leading-none">
+              <span className="text-[#003B5C] dark:text-[#7dd3fc]">Open</span><span className="text-[#005EB8] dark:text-[#38bdf8]">Search</span>
             </span>
           </button>
 
+        {/* Menu links */}
+        <div className="w-full flex flex-col gap-0.5">
+          <button onClick={() => navigate('/')} className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-oui-full-shade transition-colors hover:bg-oui-light-shade/40">
+            <PlusCircle className="size-4 shrink-0 text-oui-dark-shade" />
+            New chat
+          </button>
+          <button className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-oui-full-shade transition-colors hover:bg-oui-light-shade/40">
+            <Search className="size-4 shrink-0 text-oui-dark-shade" />
+            Search
+          </button>
+          <button onClick={() => navigate('/')} className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors ${location.pathname === '/' ? 'bg-oui-primary/10 text-oui-primary font-medium' : 'text-oui-full-shade hover:bg-oui-light-shade/40'}`}>
+            <LayoutDashboard className={`size-4 shrink-0 ${location.pathname === '/' ? 'text-oui-primary' : 'text-oui-dark-shade'}`} />
+            Workspaces
+          </button>
+          <button onClick={() => navigate('/latest-updates')} className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors ${location.pathname === '/latest-updates' ? 'bg-oui-primary/10 text-oui-primary font-medium' : 'text-oui-full-shade hover:bg-oui-light-shade/40'}`}>
+            <Newspaper className={`size-4 shrink-0 ${location.pathname === '/latest-updates' ? 'text-oui-primary' : 'text-oui-dark-shade'}`} />
+            Latest updates
+          </button>
+        </div>
+
+        {/* Collapsible Recents section */}
+        <div className="w-full flex flex-col gap-1 shrink-0">
+          <button
+            onClick={() => setRecentsOpen((v) => !v)}
+            className="flex w-full items-center justify-between px-1 py-1 text-xs font-medium text-oui-dark-shade hover:text-oui-full-shade transition-colors"
+            aria-expanded={recentsOpen}
+          >
+            <span>Recents</span>
+            <ChevronDown className={`size-3.5 transition-transform duration-200 ${recentsOpen ? '' : '-rotate-90'}`} />
+          </button>
+          {recentsOpen && (
+            <div className="flex flex-col gap-0.5">
+              {recentWorkspaces.map((ws) => {
+                const wsType = getWorkspaceType(ws);
+                return (
+                  <button
+                    key={ws.id}
+                    data-testid={`workspace-item-${ws.id}`}
+                    onClick={() => onWorkspaceClick(ws.id)}
+                    className="flex w-full items-start gap-3 rounded-lg px-3 py-2 text-left transition-colors hover:bg-oui-light-shade/40 dark:hover:bg-oui-light-shade/40"
+                  >
+                    <div
+                      className="size-6 shrink-0"
+                      style={{
+                        backgroundColor: wsType.color,
+                        WebkitMaskImage: `url(${wsType.svg})`,
+                        WebkitMaskSize: 'contain',
+                        WebkitMaskRepeat: 'no-repeat',
+                        WebkitMaskPosition: 'center',
+                        maskImage: `url(${wsType.svg})`,
+                        maskSize: 'contain',
+                        maskRepeat: 'no-repeat',
+                        maskPosition: 'center',
+                      }}
+                      role="img"
+                      aria-label={wsType.alt}
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="text-sm font-normal text-oui-full-shade">{ws.name}</div>
+                      <div className="text-xs text-oui-dark-shade">
+                        {ws.dataSources[0]?.name ?? 'Workspace'}
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+              {recentWorkspaces.length === 0 && (
+                <div className="py-2 text-center text-xs text-oui-medium-shade">No recent workspaces</div>
+              )}
+            </div>
+          )}
+        </div>
+
         {/* Collapsible Workspaces section */}
-        <div className="w-full flex flex-col gap-2 min-h-0">
+        <div className="w-full flex flex-col gap-1 min-h-0">
           <button
             onClick={() => setWorkspacesOpen((v) => !v)}
             className="flex w-full items-center justify-between px-1 py-1 text-xs font-medium text-oui-dark-shade hover:text-oui-full-shade transition-colors"
@@ -204,11 +289,10 @@ function ExpandedNav({
             <span>Workspaces</span>
             <ChevronDown className={`size-3.5 transition-transform duration-200 ${workspacesOpen ? '' : '-rotate-90'}`} />
           </button>
-
           {workspacesOpen && (
-            <>
+            <div className="w-full flex-1 min-h-0 overflow-y-auto scrollbar-none">
               {/* Search bar */}
-              <div className="flex h-8 w-full items-center gap-2 rounded-lg border border-oui-light-shade/40 bg-white/70 px-3 shrink-0 dark:bg-white/10 focus-within:bg-white focus-within:dark:bg-white/20">
+              <div className="flex h-8 w-full items-center gap-2 rounded-lg border border-oui-light-shade/40 bg-white/70 px-3 shrink-0 mb-1 dark:bg-white/10 focus-within:bg-white focus-within:dark:bg-white/20">
                 <Search className="size-4 shrink-0 text-oui-dark-shade" />
                 <input
                   type="text"
@@ -218,72 +302,46 @@ function ExpandedNav({
                   className="w-full bg-transparent text-xs text-oui-full-shade placeholder:text-oui-medium-shade focus:outline-none"
                 />
               </div>
-
-              {/* Public / My toggle */}
-              <div className="flex h-8 w-full items-center rounded-lg overflow-hidden shrink-0">
-                <button
-                  onClick={() => setFilter('public')}
-                  className={`flex flex-1 items-center justify-center h-full text-xs font-medium transition-colors ${
-                    filter === 'public' ? 'bg-oui-primary text-white' : 'bg-oui-lightest-shade text-oui-dark-shade hover:bg-oui-light-shade'
-                  }`}
-                >
-                  Public
-                </button>
-                <button
-                  onClick={() => setFilter('my')}
-                  className={`flex flex-1 items-center justify-center h-full text-xs font-medium transition-colors ${
-                    filter === 'my' ? 'bg-oui-primary text-white' : 'bg-oui-lightest-shade text-oui-dark-shade hover:bg-oui-light-shade'
-                  }`}
-                >
-                  My
-                </button>
-              </div>
-
-              {/* Workspace list */}
-              <div className="w-full flex-1 min-h-0 overflow-y-auto scrollbar-none">
-                <div className="flex flex-col gap-0.5">
-                  {filteredWorkspaces.map((ws) => {
-                    const wsType = getWorkspaceType(ws);
-                    return (
-                      <button
-                        key={ws.id}
-                        data-testid={`workspace-item-${ws.id}`}
-                        onClick={() => onWorkspaceClick(ws.id)}
-                        className="flex w-full items-start gap-3 rounded-lg px-3 py-2 text-left transition-colors hover:bg-oui-light-shade/40 dark:hover:bg-oui-light-shade/40"
-                      >
-                        <div
-                          className="size-6 shrink-0"
-                          style={{
-                            backgroundColor: wsType.color,
-                            WebkitMaskImage: `url(${wsType.svg})`,
-                            WebkitMaskSize: 'contain',
-                            WebkitMaskRepeat: 'no-repeat',
-                            WebkitMaskPosition: 'center',
-                            maskImage: `url(${wsType.svg})`,
-                            maskSize: 'contain',
-                            maskRepeat: 'no-repeat',
-                            maskPosition: 'center',
-                          }}
-                          role="img"
-                          aria-label={wsType.alt}
-                        />
-                        <div className="min-w-0 flex-1">
-                          <div className="text-sm font-normal text-oui-full-shade">{ws.name}</div>
-                          <div className="text-xs text-oui-dark-shade">
-                            {ws.dataSources[0]?.name ?? 'Workspace'}
-                          </div>
+              <div className="flex flex-col gap-0.5">
+                {publicWorkspaces.map((ws) => {
+                  const wsType = getWorkspaceType(ws);
+                  return (
+                    <button
+                      key={ws.id}
+                      data-testid={`workspace-item-${ws.id}`}
+                      onClick={() => onWorkspaceClick(ws.id)}
+                      className="flex w-full items-start gap-3 rounded-lg px-3 py-2 text-left transition-colors hover:bg-oui-light-shade/40 dark:hover:bg-oui-light-shade/40"
+                    >
+                      <div
+                        className="size-6 shrink-0"
+                        style={{
+                          backgroundColor: wsType.color,
+                          WebkitMaskImage: `url(${wsType.svg})`,
+                          WebkitMaskSize: 'contain',
+                          WebkitMaskRepeat: 'no-repeat',
+                          WebkitMaskPosition: 'center',
+                          maskImage: `url(${wsType.svg})`,
+                          maskSize: 'contain',
+                          maskRepeat: 'no-repeat',
+                          maskPosition: 'center',
+                        }}
+                        role="img"
+                        aria-label={wsType.alt}
+                      />
+                      <div className="min-w-0 flex-1">
+                        <div className="text-sm font-normal text-oui-full-shade">{ws.name}</div>
+                        <div className="text-xs text-oui-dark-shade">
+                          {ws.dataSources[0]?.name ?? 'Workspace'}
                         </div>
-                      </button>
-                    );
-                  })}
-                </div>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
-            </>
+            </div>
           )}
         </div>
       </div>
-
-      <UtilityBar />
     </nav>
   );
 }
@@ -293,10 +351,10 @@ function ExpandedNav({
 function CollapsedNav({
   allWorkspaces,
   onWorkspaceClick,
-  onHomeClick,
+  onHomeClick: _onHomeClick,
   onOllyIconClick,
   onExpandClick,
-  showHomeButton = true,
+  showHomeButton: _showHomeButton = true,
   isInvestigating,
   logoOverride,
   className,
@@ -314,8 +372,8 @@ function CollapsedNav({
   className: string;
   chatCollapsed?: boolean;
 }) {
-  const { mode, toggleMode } = useTheme();
   const navigate = useNavigate();
+  const location = useLocation();
   const [popoverOpen, setPopoverOpen] = useState(false);
   const [filter, setFilter] = useState<'public' | 'my'>('public');
   const [search, setSearch] = useState('');
@@ -350,20 +408,48 @@ function CollapsedNav({
     <nav
       data-testid="left-nav"
       data-mode="collapsed"
-      className={`flex h-full w-full flex-col items-center justify-between overflow-hidden bg-white/50 ${className}`}
+      className={`flex h-full w-full flex-col items-center justify-between overflow-hidden ${className}`}
     >
-      {/* Top: Workspace selector + Olly logo */}
-      <div className="flex flex-col items-center gap-6 px-3 py-6">
-        <button
-          ref={triggerRef}
-          onClick={() => navigate('/')}
-          className="flex items-center justify-center"
-          aria-label="Home"
-        >
-          <span className="text-sm font-semibold leading-none">
-            <span className="text-[#003B5C]">O</span><span className="text-[#0082AC]">S</span>
-          </span>
-        </button>
+      {/* Top section */}
+      <div className="flex flex-col items-center gap-4 px-3 py-6">
+        {onExpandClick ? (
+          <button
+            onClick={onExpandClick}
+            className="flex size-6 items-center justify-center"
+            aria-label="Expand navigation"
+          >
+            <PanelRightClose className="size-4 text-oui-dark-shade" />
+          </button>
+        ) : (
+          <button
+            onClick={onOllyIconClick}
+            className={`flex size-6 items-center p-[3px] transition-opacity duration-300 ${chatCollapsed ? 'opacity-100' : 'opacity-0'}`}
+            aria-label="Olly"
+          >
+            <OllyIcon size="small" logoSrc={logoOverride ?? (isInvestigating ? './image/Logo-v2.svg' : undefined)} />
+          </button>
+        )}
+
+        {/* Menu icons */}
+        <div className="flex flex-col items-center gap-3">
+          <button onClick={() => navigate('/')} className="flex size-6 items-center justify-center text-oui-dark-shade hover:text-oui-full-shade transition-colors" aria-label="New chat">
+            <PlusCircle className="size-4" />
+          </button>
+          <button className="flex size-6 items-center justify-center text-oui-dark-shade hover:text-oui-full-shade transition-colors" aria-label="Search">
+            <Search className="size-4" />
+          </button>
+          <button
+            ref={triggerRef}
+            onClick={() => setPopoverOpen((v) => !v)}
+            className={`flex size-7 items-center justify-center rounded-md transition-colors ${location.pathname === '/' ? 'bg-oui-primary/10 text-oui-primary' : 'text-oui-dark-shade hover:text-oui-full-shade'}`}
+            aria-label="Workspaces"
+          >
+            <LayoutDashboard className="size-4" />
+          </button>
+          <button onClick={() => navigate('/latest-updates')} className={`flex size-7 items-center justify-center rounded-md transition-colors ${location.pathname === '/latest-updates' ? 'bg-oui-primary/10 text-oui-primary' : 'text-oui-dark-shade hover:text-oui-full-shade'}`} aria-label="Latest updates">
+            <Newspaper className="size-4" />
+          </button>
+        </div>
 
         {/* Workspace popover */}
         {popoverOpen && createPortal(
@@ -447,57 +533,6 @@ function CollapsedNav({
           </div>,
           document.body
         )}
-
-        {onExpandClick ? (
-          <button
-            onClick={onExpandClick}
-            className="flex size-6 items-center justify-center"
-            aria-label="Expand navigation"
-          >
-            <PanelRightClose className="size-4 text-oui-dark-shade" />
-          </button>
-        ) : (
-          <button
-            onClick={onOllyIconClick}
-            className={`flex size-6 items-center p-[3px] transition-opacity duration-300 ${chatCollapsed ? 'opacity-100' : 'opacity-0'}`}
-            aria-label="Olly"
-          >
-            <OllyIcon size="small" logoSrc={logoOverride ?? (isInvestigating ? './image/Logo-v2.svg' : undefined)} />
-          </button>
-        )}
-      </div>
-
-      {/* Bottom: utility icons + avatar */}
-      <div className="flex flex-col items-center gap-4 px-3 py-6">
-        {showHomeButton && (
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            onClick={onHomeClick}
-            aria-label="Home"
-            className="size-6"
-          >
-            <Home className="size-4 text-oui-dark-shade" />
-          </Button>
-        )}
-        <Button variant="ghost" size="icon-sm" aria-label="Toggle theme" className="size-6" onClick={toggleMode}>
-          {mode === 'dark' ? <Sun className="size-4 text-oui-dark-shade" /> : <Moon className="size-4 text-oui-dark-shade" />}
-        </Button>
-        <Button variant="ghost" size="icon-sm" aria-label="Dev Tools" className="size-6">
-          <SquareTerminal className="size-4 text-oui-dark-shade" />
-        </Button>
-        <Button variant="ghost" size="icon-sm" aria-label="Keyboard Shortcuts" className="size-6">
-          <Keyboard className="size-4 text-oui-dark-shade" />
-        </Button>
-        <Button variant="ghost" size="icon-sm" aria-label="Design System" className="size-6" onClick={() => navigate('/design-system')}>
-          <Info className="size-4 text-oui-dark-shade" />
-        </Button>
-        <div
-          className="flex size-6 items-center justify-center rounded-xl bg-teal-500 text-xs font-medium text-white"
-          aria-label="User"
-        >
-          J
-        </div>
       </div>
     </nav>
   );
@@ -505,29 +540,45 @@ function CollapsedNav({
 
 /* ── Shared sub-components ── */
 
-function UtilityBar() {
+function UtilityBar({ collapsed = false }: { collapsed?: boolean }) {
   const { mode, toggleMode } = useTheme();
   const navigate = useNavigate();
+
+  // 5 icons × 24px + 4 dividers × 1px + gaps
+  // Collapsed: single column, tall. Expanded: single row, short.
+  const items = [
+    <Button key="theme" variant="ghost" size="icon-sm" aria-label="Toggle theme" className="size-6 shrink-0" onClick={toggleMode}>
+      {mode === 'dark' ? <Sun className="size-4 text-oui-dark-shade" /> : <Moon className="size-4 text-oui-dark-shade" />}
+    </Button>,
+    <Button key="devtools" variant="ghost" size="icon-sm" aria-label="Dev Tools" className="size-6 shrink-0">
+      <SquareTerminal className="size-4 text-oui-dark-shade" />
+    </Button>,
+    <Button key="keyboard" variant="ghost" size="icon-sm" aria-label="Keyboard Shortcuts" className="size-6 shrink-0">
+      <Keyboard className="size-4 text-oui-dark-shade" />
+    </Button>,
+    <Button key="design" variant="ghost" size="icon-sm" aria-label="Design System" className="size-6 shrink-0" onClick={() => navigate('/design-system')}>
+      <Info className="size-4 text-oui-dark-shade" />
+    </Button>,
+    <div
+      key="avatar"
+      className="flex size-6 shrink-0 items-center justify-center rounded-full bg-teal-500 text-xs font-medium text-white"
+      aria-label="User"
+    >
+      J
+    </div>,
+  ];
+
   return (
-    <div className="flex items-center gap-4 py-6">
-      <Button variant="ghost" size="icon-sm" aria-label="Toggle theme" className="size-6" onClick={toggleMode}>
-        {mode === 'dark' ? <Sun className="size-4 text-oui-dark-shade" /> : <Moon className="size-4 text-oui-dark-shade" />}
-      </Button>
-      <Button variant="ghost" size="icon-sm" aria-label="Dev Tools" className="size-6">
-        <SquareTerminal className="size-4 text-oui-dark-shade" />
-      </Button>
-      <Button variant="ghost" size="icon-sm" aria-label="Keyboard Shortcuts" className="size-6">
-        <Keyboard className="size-4 text-oui-dark-shade" />
-      </Button>
-      <Button variant="ghost" size="icon-sm" aria-label="Design System" className="size-6" onClick={() => navigate('/design-system')}>
-        <Info className="size-4 text-oui-dark-shade" />
-      </Button>
-      <div
-        className="flex size-6 items-center justify-center rounded-full bg-teal-500 text-xs font-medium text-white"
-        aria-label="User"
-      >
-        J
-      </div>
+    <div
+      className="flex flex-wrap items-center justify-center content-center gap-3 border-t border-sky-300/70 dark:border-sky-900 overflow-hidden transition-all duration-300 ease-in-out"
+      style={{
+        height: collapsed ? 220 : 48,
+        padding: collapsed ? '16px 8px' : '12px 16px',
+      }}
+    >
+      {items.map((item, i) => (
+        <>{item}{!collapsed && i < items.length - 1 && <div key={`div-${i}`} className="h-4 w-px bg-oui-light-shade/40 shrink-0" />}</>
+      ))}
     </div>
   );
 }

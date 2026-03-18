@@ -22,7 +22,7 @@ export function SuggestedPrompts({ onPromptClick, className = '' }: SuggestedPro
         <button
           key={prompt.id}
           onClick={() => onPromptClick(prompt.text)}
-          className="flex shrink-0 items-center gap-2 rounded-lg border border-sky-300/70 dark:border-sky-900 bg-white/60 px-3 py-2 text-xs text-oui-dark-shade transition-colors whitespace-nowrap hover:bg-white/80"
+          className="flex shrink-0 items-center gap-2 rounded-full border border-sky-300/70 dark:border-sky-900 bg-white/60 px-3 py-2 text-xs text-oui-dark-shade transition-colors whitespace-nowrap hover:bg-white/80"
         >
           {prompt.category === 'workspace' && (
             <div

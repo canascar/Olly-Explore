@@ -406,14 +406,14 @@ function BadgesSection() {
     <SectionWrapper title="Badges & Pills">
       <SubSection title="Status Badges">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-2 px-3 h-8 rounded-lg border border-green-400 bg-green-500/10 text-green-600">
+          <div className="flex items-center gap-2 px-3 h-8 rounded-full border border-green-400 bg-green-500/10 text-green-600">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 bg-green-500" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
             </span>
             <span className="text-sm font-medium">Live</span>
           </div>
-          <div className="flex items-center gap-2 px-3 h-8 rounded-lg border border-red-400 bg-red-500/10 text-red-600">
+          <div className="flex items-center gap-2 px-3 h-8 rounded-full border border-red-400 bg-red-500/10 text-red-600">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 bg-red-500" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-red-500" />
@@ -424,13 +424,13 @@ function BadgesSection() {
       </SubSection>
       <SubSection title="Suggestion Pills">
         <div className="flex flex-wrap items-center gap-3">
-          <button className="flex items-center gap-2 rounded-lg border border-sky-300/70 dark:border-sky-900 bg-white/60 px-3 py-2 text-xs text-oui-dark-shade hover:bg-white/80">
+          <button className="flex items-center gap-2 rounded-full border border-sky-300/70 dark:border-sky-900 bg-white/60 px-3 py-2 text-xs text-oui-dark-shade hover:bg-white/80">
             Create alert
           </button>
-          <button className="flex items-center gap-2 rounded-lg border border-sky-300/70 dark:border-sky-900 bg-white/60 px-3 py-2 text-xs text-oui-dark-shade hover:bg-white/80">
+          <button className="flex items-center gap-2 rounded-full border border-sky-300/70 dark:border-sky-900 bg-white/60 px-3 py-2 text-xs text-oui-dark-shade hover:bg-white/80">
             Why are error rates spiking
           </button>
-          <button className="flex items-center gap-2 rounded-lg border border-sky-300/70 dark:border-sky-900 bg-white/60 px-3 py-2 text-xs text-oui-dark-shade hover:bg-white/80">
+          <button className="flex items-center gap-2 rounded-full border border-sky-300/70 dark:border-sky-900 bg-white/60 px-3 py-2 text-xs text-oui-dark-shade hover:bg-white/80">
             <div className="size-4" style={{ backgroundColor: 'rgb(var(--oui-primary))', WebkitMaskImage: 'url(./image/workspace.svg)', WebkitMaskSize: 'contain', WebkitMaskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskImage: 'url(./image/workspace.svg)', maskSize: 'contain', maskRepeat: 'no-repeat', maskPosition: 'center' }} />
             Start a new workspace
           </button>

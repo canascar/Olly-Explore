@@ -313,7 +313,7 @@ export function ChatPanel({
                   /* User message — right-aligned pill */
                   <div className="flex flex-col items-end pl-6">
                     <div
-                      className={`rounded-lg px-2 py-1 text-xs ${
+                      className={`rounded-full px-2 py-1 text-xs ${
                         isFailed
                           ? 'bg-red-50 text-red-600 border border-red-200'
                           : 'bg-slate-200 text-slate-900'
